@@ -186,10 +186,14 @@ public class DatabaseHandler {
 
 	
 
-	public static List<String> getItemNames() {
+	public static List<String> getItemNames(String tableName) {
+		if (!tableName.matches("need") && !tableName.matches("inventory")) {
+			throw new IllegalArgumentException("Invalid table name");
+		}
+
         List<String> items = new ArrayList<>();
 
-        String query = "SELECT item_name FROM need";
+        String query = "SELECT item_name FROM " + tableName;
 
         try (Connection conn = getConnection();
              Statement stmt = conn.createStatement();
@@ -206,7 +210,7 @@ public class DatabaseHandler {
         return items;
     }
 
-		public static String findCategory(String what) {
+	public static String findCategory(String what) {
 		String query = "SELECT category FROM need WHERE item_name = ?";
 
 		try (Connection conn = getConnection();
@@ -225,5 +229,75 @@ public class DatabaseHandler {
 
 		return null; // or "Unknown"
 	}
+
+	public static boolean deleteNeedItem(String what) {
+		String query = "DELETE FROM need WHERE item_name = ?";
+
+		try (Connection conn = getConnection();
+			PreparedStatement pstmt = conn.prepareStatement(query)) {
+
+			pstmt.setString(1, what);
+			int rowsAffected = pstmt.executeUpdate();
+
+			return rowsAffected > 0; // true if something was deleted
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
+		return false;
+	}
+
+	public static boolean deleteInventoryItem(String what) {
+		String query = "DELETE FROM inventory WHERE item_name = ?";
+
+		try (Connection conn = getConnection();
+			PreparedStatement pstmt = conn.prepareStatement(query)) {
+
+			pstmt.setString(1, what);
+			int rowsAffected = pstmt.executeUpdate();
+
+			return rowsAffected > 0; // true if something was deleted
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
+		return false;
+	}
+
+	public static boolean clearNeedTable() {
+		String query = "DELETE FROM need";
+
+		try (Connection conn = getConnection();
+			PreparedStatement pstmt = conn.prepareStatement(query)) {
+
+			int rowsAffected = pstmt.executeUpdate();
+			return rowsAffected >= 0; // valid execution
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
+		return false;
+	}
+
+	public static boolean clearInventoryTable() {
+		String query = "DELETE FROM inventory";
+
+		try (Connection conn = getConnection();
+			PreparedStatement pstmt = conn.prepareStatement(query)) {
+
+			int rowsAffected = pstmt.executeUpdate();
+			return rowsAffected >= 0; // valid execution
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
+		return false;
+	}
+
+
 }
 

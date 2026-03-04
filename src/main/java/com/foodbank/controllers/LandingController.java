@@ -48,7 +48,7 @@ public class LandingController {
 				"Grains",
 				"Hygiene"
 		);
-		NameComboBox.getItems().addAll(DatabaseHandler.getItemNames());
+		NameComboBox.getItems().addAll(DatabaseHandler.getItemNames("need"));
 		quantityField.setOnAction(null);
 
 	}

@@ -24,8 +24,9 @@ public class AdminpgController {
 	@FXML private Label userNameLabel;
 	@FXML private TextField itemNameField;
 	@FXML private ComboBox<String> categoryComboBox;
-	@FXML private TextField quantityField;
-	@FXML private DatePicker expirationDatePicker;
+	@FXML private ComboBox<String> deleteInvBox;
+	@FXML private ComboBox<String> deleteNeedBox;
+	
 
 
 
@@ -39,7 +40,9 @@ public class AdminpgController {
 				"Hygiene"
 		);
 		itemNameField.setOnAction(null);
-		quantityField.setOnAction(null);
+		deleteNeedBox.getItems().addAll(DatabaseHandler.getItemNames("need"));
+		deleteInvBox.getItems().addAll(DatabaseHandler.getItemNames("inventory"));
+
 	}
 
 	public void setUserName(String name) {
@@ -49,31 +52,19 @@ public class AdminpgController {
 	// matches the "On Action" value in Scene Builder
 	@FXML
 	private void handleAddItem() {
-		if (itemNameField == null || quantityField == null) return;
+		if (itemNameField == null ) return;
 		String itemName = itemNameField.getText().trim();
 		String category = categoryComboBox.getValue();
-		String quantityText = quantityField.getText().trim();
-		String expirationDate = expirationDatePicker.getValue() != null
-				? expirationDatePicker.getValue().toString()
-				: "";
 
-		int quantity;
-		try {
-			quantity = Integer.parseInt(quantityText);
-		} catch (NumberFormatException e) {
-			System.out.println("Quantity must be a number.");
-			return;
-		}
 
-		FoodItem item = new FoodItem(itemName, category, quantity, expirationDate);
+		FoodItem item = new FoodItem(itemName, category, 1, "1/1/1");
 		DatabaseHandler.insertNeed(item);
 		System.out.println("Item added: " + itemName);
+		deleteNeedBox.getItems().setAll(DatabaseHandler.getItemNames("need"));
 
 		// Clear fields after successful add
 		itemNameField.clear();
 		categoryComboBox.setValue(null);
-		quantityField.clear();
-		expirationDatePicker.setValue(null);
 	}
 
 	@FXML
@@ -122,5 +113,31 @@ public class AdminpgController {
 			System.out.println("Error: " + e.getMessage());
 			e.printStackTrace();
 		}
+	}
+
+	@FXML
+	private void handleDeleteNeed(){
+		DatabaseHandler.deleteNeedItem(deleteNeedBox.getValue());
+		deleteNeedBox.getItems().setAll(DatabaseHandler.getItemNames("need"));
+
+	}
+
+	@FXML
+	private void handleDeleteInv(){
+		DatabaseHandler.deleteInventoryItem(deleteInvBox.getValue());
+		deleteInvBox.getItems().setAll(DatabaseHandler.getItemNames("inventory"));
+
+	}
+
+	@FXML
+	private void handleClearInv(){
+		DatabaseHandler.clearInventoryTable();
+		deleteInvBox.getItems().setAll(DatabaseHandler.getItemNames("inventory"));
+	}
+
+	@FXML
+	private void handleClearNeed(){
+		DatabaseHandler.clearNeedTable();
+		deleteNeedBox.getItems().setAll(DatabaseHandler.getItemNames("need"));
 	}
 }
