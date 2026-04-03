@@ -28,7 +28,8 @@ mvn clean javafx:run
 ## Current Status & Next Steps
 The frontend and backend are properly communicating with each other, but they are in a bare minimum, incomplete state.
 
-We can use the project feature inside Github via a Kanban Board if we would like to for planning and doling out tasks, location of "Projects" attached.
+We can use the project feature inside Github via a Kanban Board if we would like to for planning and doling out tasks, location of "Projects" attached:
+<img width="694" height="134" alt="image" src="https://github.com/user-attachments/assets/9ff3c51e-9991-43bb-a2e0-d3c97f20de07" />
 
 **Tasks for the group:**
 1. **UI:** Open `Landing.fxml` in Scene Builder, remove the test button, and design the actual Inventory/Donor dashboards.
