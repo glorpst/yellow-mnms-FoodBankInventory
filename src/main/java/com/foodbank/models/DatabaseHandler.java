@@ -1,0 +1,100 @@
+package com.foodbank.models;
+
+import java.util.ArrayList;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.util.List;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
+
+public class DatabaseHandler {
+
+	// the connection string via "DB_URL" tells JDBC to use the SQLite adapter,
+	// alongside
+	// what file to open (in this case, foodbank.db)
+	//
+	// if "foodbank.db" doesn't exist, SQLite will automatically create it in the
+	// project root
+	private static final String DB_URL = "jdbc:sqlite:foodbank.db";
+
+	// this method establishes the connection to the database file
+	public static Connection getConnection() throws SQLException {
+		return DriverManager.getConnection(DB_URL);
+	}
+
+	// this method runs once when the app boots up to ensure the db tables exist
+	public static void initializeDatabase() {
+		String createSQLTable = """
+				    CREATE TABLE IF NOT EXISTS inventory (
+				        id INTEGER PRIMARY KEY AUTOINCREMENT,
+				        item_name TEXT NOT NULL,
+				        category TEXT NOT NULL,
+				        quantity INTEGER NOT NULL,
+				        expiration_date TEXT
+				    );
+				""";
+				// SQL queries above to create db table with these specifications if not
+
+		try (Connection conn = getConnection();
+				Statement stmt = conn.createStatement()) {
+
+			stmt.execute(createSQLTable);
+			System.out.println("Database initialized successfully.");
+
+		} catch (SQLException e) {
+			System.out.println("Error: Could not initialize database.");
+			e.printStackTrace();
+		}
+	}
+
+	// inserts food item into the template database
+	public static void insertFoodItem(FoodItem item) {
+		String sql = "INSERT INTO inventory(item_name, category, quantity, expiration_date) VALUES(?,?,?,?)";
+
+		try (Connection conn = getConnection();
+				PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+			pstmt.setString(1, item.getItemName());
+			pstmt.setString(2, item.getCategory());
+			pstmt.setInt(3, item.getQuantity());
+			pstmt.setString(4, item.getExpirationDate());
+
+			pstmt.executeUpdate();
+			System.out.println("Successfully inserted: " + item.getItemName());
+
+		} catch (SQLException e) {
+			System.out.println("Error inserting item.");
+			e.printStackTrace();
+		}
+	}
+
+	// reads all the data in the template database for now, mostly to test that things work
+	public static List<FoodItem> getAllInventory() {
+		String sql = "SELECT * FROM inventory";
+		List<FoodItem> inventoryList = new ArrayList<>();
+
+		try (Connection conn = getConnection();
+				Statement stmt = conn.createStatement();
+				ResultSet rs = stmt.executeQuery(sql)) {
+
+			while (rs.next()) {
+				int id = rs.getInt("id");
+				String name = rs.getString("item_name");
+				String category = rs.getString("category");
+				int qty = rs.getInt("quantity");
+				String expDate = rs.getString("expiration_date");
+
+				FoodItem item = new FoodItem(id, name, category, qty, expDate);
+				inventoryList.add(item);
+			}
+
+		} catch (SQLException e) {
+			System.out.println("Error reading from database.");
+			e.printStackTrace();
+		}
+
+		return inventoryList;
+	}
+}
