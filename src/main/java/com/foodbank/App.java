@@ -15,7 +15,7 @@ public class App extends Application {
     public void start(Stage stage) throws IOException {
 		DatabaseHandler.initializeDatabase();
 
-		FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/foodbank/views/Landing.fxml"));
+		FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/foodbank/views/SignInScreen.fxml"));
 		Parent root = loader.load();
 
 		var scene = new Scene(root, 640, 480);

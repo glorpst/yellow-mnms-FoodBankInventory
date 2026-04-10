@@ -86,7 +86,7 @@ public class DatabaseHandler {
 				int qty = rs.getInt("quantity");
 				String expDate = rs.getString("expiration_date");
 
-				FoodItem item = new FoodItem(id, name, category, qty, expDate);
+				FoodItem item = new FoodItem(name, category, qty, expDate);
 				inventoryList.add(item);
 			}
 

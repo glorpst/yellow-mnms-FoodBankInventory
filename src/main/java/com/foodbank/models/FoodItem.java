@@ -9,14 +9,6 @@ public class FoodItem {
     private int quantity;
     private String expirationDate;
 
-	// reads from the database
-    public FoodItem(int id, String itemName, String category, int quantity, String expirationDate) {
-        this.id = id;
-        this.itemName = itemName;
-        this.category = category;
-        this.quantity = quantity;
-        this.expirationDate = expirationDate;
-    }
 
 	// writes to the database
     public FoodItem(String itemName, String category, int quantity, String expirationDate) {

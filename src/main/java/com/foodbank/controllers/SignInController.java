@@ -1,0 +1,56 @@
+package com.foodbank.controllers;
+
+import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.stage.Stage;
+import com.foodbank.SessionManager;
+
+public class SignInController {
+
+    @FXML
+    private TextField nameField;
+
+    @FXML
+    private Label userNameLabel;
+
+    @FXML
+    private void handleSignIn() {
+        String name = nameField.getText().trim();
+
+        if (name.isEmpty()) {
+            nameField.setStyle(nameField.getStyle() +
+                    "; -fx-border-color: red;");
+            return;
+        }
+
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/com/foodbank/views/Landing.fxml"));
+            Parent root = loader.load();
+
+            // Get the donor controller and pass the name
+            LandingController landingController = loader.getController();
+            SessionManager.getInstance().setCurrentUserName(name);
+            landingController.setUserName(name);
+
+            Stage stage = (Stage) nameField.getScene().getWindow();
+            double width = stage.getWidth();
+            double height = stage.getHeight();
+            stage.setScene(new Scene(root));
+            stage.setWidth(width);
+            stage.setHeight(height);
+            stage.show();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+    }
+    public void setUserName(String name) {
+        userNameLabel.setText(name);
+    }
+}

@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="635.0" prefWidth="749.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.foodbank.controllers.ItemsDonatedController">
+    <top>
+        <HBox prefHeight="70.0" prefWidth="846.0" style="-fx-background-color: #1f3a5f;" BorderPane.alignment="CENTER_LEFT">
+            <children>
+                <Label prefHeight="27.0" prefWidth="362.0" style="-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;" text="Food Pantry Donation System">
+                    <HBox.margin>
+                        <Insets top="20.0" />
+                    </HBox.margin>
+                </Label>
+                <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
+                <HBox alignment="CENTER" prefHeight="70.0" prefWidth="253.0" spacing="10.0">
+                    <children>
+                        <Circle fill="DODGERBLUE" radius="15.0" stroke="BLACK" strokeType="INSIDE" style="-fx-fill: #3498db;" />
+                        <Label fx:id="userNameLabel" alignment="TOP_RIGHT" style="-fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;" text="Guest" HBox.hgrow="ALWAYS">
+                            <HBox.margin>
+                                <Insets right="20.0" />
+                            </HBox.margin></Label>
+                    </children>
+                </HBox>
+            </children>
+            <padding>
+                <Insets left="20.0" right="20.0" />
+            </padding>
+        </HBox>
+    </top>
+    <left>
+        <VBox prefHeight="565.0" prefWidth="173.0" spacing="4.0" style="-fx-background-color: #f4f6f9; -fx-padding: 16;" BorderPane.alignment="CENTER">
+         <BorderPane.margin>
+            <Insets />
+         </BorderPane.margin>
+         <children>
+            <Button mnemonicParsing="false" onAction="#handleGoBack" style="-fx-background-color: transparent; -fx-text-fill: #555555; -fx-font-size: 13px; -fx-alignment: CENTER-LEFT;" text="Donor Interface" />
+            <Button mnemonicParsing="false" style="-fx-background-color: #ebf2f8; -fx-text-fill: #1a4a8a; -fx-font-size: 13px; -fx-font-weight: bold; -fx-alignment: CENTER-LEFt;" text="Items Donated" />
+         </children></VBox>
+    </left>
+   <center>
+      <ScrollPane prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <content>
+                <VBox fillWidth="false" maxHeight="2500.0" maxWidth="100000.0" prefHeight="583.0" spacing="20.0" style="-fx-background-color: #0f172a;">
+               <children>
+                  <Label style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: white;" text="Items Donated">
+                     <VBox.margin>
+                        <Insets left="20.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Label style="-fx-font-size: 13px; -fx-text-fill: #cbd5e1; -fx-font-weight: bold;" text="Items Donated This Session" translateY="-20.0">
+                     <VBox.margin>
+                        <Insets left="20.0" />
+                     </VBox.margin>
+                  </Label>
+                  <Label fx:id="itemCountLabel" style="-fx-font-size: 12px; -fx-text-fill: #888780; -fx-font-weight: bold;" text="0 Items">
+                     <VBox.margin>
+                        <Insets left="20.0" />
+                     </VBox.margin>
+                  </Label>
+                  <TableView fx:id="donatedTable" maxWidth="10000.0" prefHeight="400.0">
+                    <columns>
+                      <TableColumn fx:id="itemNameColumn" prefWidth="200.0" text="Item Name" />
+                      <TableColumn fx:id="categoryColumn" prefWidth="150.0" text="Category" />
+                        <TableColumn fx:id="quantityColumn" prefWidth="100.0" text="Quantity" />
+                        <TableColumn fx:id="expirationDateColumn" prefWidth="200.0" text="Expiration Date" />
+                    </columns>
+                  </TableView>
+               </children>
+               <padding>
+                  <Insets top="25.0" />
+               </padding>
+                </VBox>
+         </content>
+      </ScrollPane>
+   </center>
+</BorderPane>
