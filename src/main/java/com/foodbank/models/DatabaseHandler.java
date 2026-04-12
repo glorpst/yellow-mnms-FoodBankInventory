@@ -4,6 +4,10 @@ import java.util.ArrayList;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.util.List;
+
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -23,6 +27,14 @@ public class DatabaseHandler {
 	public static Connection getConnection() throws SQLException {
 		return DriverManager.getConnection(DB_URL);
 	}
+
+	private ObservableList<FoodItem> sessionItems = FXCollections.observableArrayList();
+
+	public ObservableList<FoodItem> getSessionItems() {
+        return sessionItems;
+    }
+
+	
 
 	// this method runs once when the app boots up to ensure the db tables exist
 	public static void initializeDatabase() {
@@ -97,4 +109,33 @@ public class DatabaseHandler {
 
 		return inventoryList;
 	}
+
+	public static ObservableList<FoodItem> getAllFoodItems() {
+    ObservableList<FoodItem> items = FXCollections.observableArrayList();
+
+    String sql = "SELECT * FROM inventory";
+
+    try (Connection conn = getConnection();
+         PreparedStatement pstmt = conn.prepareStatement(sql);
+         ResultSet rs = pstmt.executeQuery()) {
+
+        while (rs.next()) {
+            FoodItem item = new FoodItem(
+                rs.getString("item_name"),
+                rs.getString("category"),
+                rs.getInt("quantity"),
+                rs.getString("expiration_date")
+            );
+
+            items.add(item);
+        }
+
+    } catch (SQLException e) {
+        System.out.println("Error retrieving inventory.");
+        e.printStackTrace();
+    }
+
+    return items;
+}
+	
 }

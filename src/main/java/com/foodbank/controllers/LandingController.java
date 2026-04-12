@@ -99,4 +99,28 @@ public class LandingController {
 			e.printStackTrace();
 		}
 	}
+
+	@FXML
+	private void handleSignOut(){
+		try {
+			FXMLLoader loader = new FXMLLoader(
+					getClass().getResource("/com/foodbank/views/SignInScreen.fxml"));
+			Parent root = loader.load();
+
+			SignInController controller = loader.getController();
+			controller.setUserName(SessionManager.getInstance().getCurrentUserName());
+
+			Stage stage = (Stage) itemNameField.getScene().getWindow();
+			double width = stage.getWidth();
+			double height = stage.getHeight();
+			stage.setScene(new Scene(root));
+			stage.setWidth(width);
+			stage.setHeight(height);
+			stage.show();
+
+		} catch (Exception e) {
+			System.out.println("Error: " + e.getMessage());
+			e.printStackTrace();
+		}
+	}
 }

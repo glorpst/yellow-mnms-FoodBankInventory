@@ -27,26 +27,51 @@ public class SignInController {
             return;
         }
 
-        try {
-            FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/com/foodbank/views/Landing.fxml"));
-            Parent root = loader.load();
+        if(!("admin".equals(name))){
+            try {
+                FXMLLoader loader = new FXMLLoader(
+                        getClass().getResource("/com/foodbank/views/Landing.fxml"));
+                Parent root = loader.load();
 
-            // Get the donor controller and pass the name
-            LandingController landingController = loader.getController();
-            SessionManager.getInstance().setCurrentUserName(name);
-            landingController.setUserName(name);
+                // Get the donor controller and pass the name
+                LandingController landingController = loader.getController();
+                SessionManager.getInstance().setCurrentUserName(name);
+                landingController.setUserName(name);
 
-            Stage stage = (Stage) nameField.getScene().getWindow();
-            double width = stage.getWidth();
-            double height = stage.getHeight();
-            stage.setScene(new Scene(root));
-            stage.setWidth(width);
-            stage.setHeight(height);
-            stage.show();
+                Stage stage = (Stage) nameField.getScene().getWindow();
+                double width = stage.getWidth();
+                double height = stage.getHeight();
+                stage.setScene(new Scene(root));
+                stage.setWidth(width);
+                stage.setHeight(height);
+                stage.show();
 
-        } catch (Exception e) {
-            e.printStackTrace();
+            } catch (Exception e) {
+                e.printStackTrace();
+            }
+            
+        }else{
+            try{
+                FXMLLoader adminloader = new FXMLLoader(
+                            getClass().getResource("/com/foodbank/views/Adminpg.fxml"));
+                Parent root = adminloader.load();
+                
+                AdminpgController AdminpgController = adminloader.getController();
+                SessionManager.getInstance().setCurrentUserName(name);
+                AdminpgController.setUserName(name);
+
+                Stage stage = (Stage) nameField.getScene().getWindow();
+                double width = stage.getWidth();
+                double height = stage.getHeight();
+                stage.setScene(new Scene(root));
+                stage.setWidth(width);
+                stage.setHeight(height);
+                stage.show();
+
+
+            } catch(Exception e){
+                e.printStackTrace();
+            }
         }
 
     }

@@ -6,6 +6,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import com.foodbank.models.FoodItem;
 import javafx.fxml.FXMLLoader;
@@ -23,6 +24,7 @@ public class ItemsDonatedController {
     @FXML private TableColumn<FoodItem, String> expirationDateColumn;
     @FXML private Label itemCountLabel;
     @FXML private Label userNameLabel;
+    @FXML private TextField itemNameField;
 
 
     private ObservableList<FoodItem> sessionItems = FXCollections.observableArrayList();
@@ -63,5 +65,29 @@ public class ItemsDonatedController {
             System.out.println("Error: " + e.getMessage());
             e.printStackTrace();
         }
+    }
+
+    @FXML
+	private void handleSignOut(){
+		try {
+			FXMLLoader loader = new FXMLLoader(
+					getClass().getResource("/com/foodbank/views/SignInScreen.fxml"));
+			Parent root = loader.load();
+
+			SignInController controller = loader.getController();
+			controller.setUserName(SessionManager.getInstance().getCurrentUserName());
+
+			Stage stage = (Stage) donatedTable.getScene().getWindow();
+			double width = stage.getWidth();
+			double height = stage.getHeight();
+			stage.setScene(new Scene(root));
+			stage.setWidth(width);
+			stage.setHeight(height);
+			stage.show();
+
+		} catch (Exception e) {
+			System.out.println("Error: " + e.getMessage());
+			e.printStackTrace();
+		}
     }
 }
