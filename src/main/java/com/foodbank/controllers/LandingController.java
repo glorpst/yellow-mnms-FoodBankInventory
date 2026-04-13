@@ -1,5 +1,5 @@
 package com.foodbank.controllers;
-
+import com.foodbank.models.DatabaseHandler;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -14,6 +14,16 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.collections.ObservableList;
+
+import java.sql.CallableStatement;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+
 import com.foodbank.SessionManager;
 
 import com.foodbank.models.DatabaseHandler;
@@ -22,7 +32,7 @@ import com.foodbank.models.FoodItem;
 
 public class LandingController {
 	@FXML private Label userNameLabel;
-	@FXML private TextField itemNameField;
+	@FXML private ComboBox<String> NameComboBox;
 	@FXML private ComboBox<String> categoryComboBox;
 	@FXML private TextField quantityField;
 	@FXML private DatePicker expirationDatePicker;
@@ -38,9 +48,12 @@ public class LandingController {
 				"Grains",
 				"Hygiene"
 		);
-		itemNameField.setOnAction(null);
+		NameComboBox.getItems().addAll(DatabaseHandler.getItemNames());
 		quantityField.setOnAction(null);
+
 	}
+
+	
 
 	public void setUserName(String name) {
 		SessionManager.getInstance().setCurrentUserName(name);
@@ -49,8 +62,8 @@ public class LandingController {
 	// matches the "On Action" value in Scene Builder
 	@FXML
 	private void handleAddItem() {
-		if (itemNameField == null || quantityField == null) return;
-		String itemName = itemNameField.getText().trim();
+		if (NameComboBox == null || quantityField == null) return;
+		String itemName = NameComboBox.getValue();
 		String category = categoryComboBox.getValue();
 		String quantityText = quantityField.getText().trim();
 		String expirationDate = expirationDatePicker.getValue() != null
@@ -71,7 +84,7 @@ public class LandingController {
 		System.out.println("Item added: " + itemName);
 
 		// Clear fields after successful add
-		itemNameField.clear();
+		NameComboBox.setValue(null);
 		categoryComboBox.setValue(null);
 		quantityField.clear();
 		expirationDatePicker.setValue(null);
@@ -86,7 +99,7 @@ public class LandingController {
 			ItemsDonatedController controller = loader.getController();
 			controller.setUserName(SessionManager.getInstance().getCurrentUserName());
 
-			Stage stage = (Stage) itemNameField.getScene().getWindow();
+			Stage stage = (Stage) NameComboBox.getScene().getWindow();
 			double width = stage.getWidth();
 			double height = stage.getHeight();
 			stage.setScene(new Scene(root));
@@ -110,7 +123,7 @@ public class LandingController {
 			SignInController controller = loader.getController();
 			controller.setUserName(SessionManager.getInstance().getCurrentUserName());
 
-			Stage stage = (Stage) itemNameField.getScene().getWindow();
+			Stage stage = (Stage) NameComboBox.getScene().getWindow();
 			double width = stage.getWidth();
 			double height = stage.getHeight();
 			stage.setScene(new Scene(root));
@@ -123,4 +136,17 @@ public class LandingController {
 			e.printStackTrace();
 		}
 	}
+
+
+	@FXML
+	private void fillCategory(){
+		if (NameComboBox.getValue() == null) return;
+
+
+		categoryComboBox.setValue(DatabaseHandler.findCategory(NameComboBox.getValue()));
+
+
+	}
+
+	
 }

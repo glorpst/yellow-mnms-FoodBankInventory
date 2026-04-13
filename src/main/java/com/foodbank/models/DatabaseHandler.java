@@ -82,6 +82,8 @@ public class DatabaseHandler {
 		}
 	}
 
+	
+
 	// reads all the data in the template database for now, mostly to test that things work
 	public static List<FoodItem> getAllInventory() {
 		String sql = "SELECT * FROM inventory";
@@ -111,31 +113,117 @@ public class DatabaseHandler {
 	}
 
 	public static ObservableList<FoodItem> getAllFoodItems() {
-    ObservableList<FoodItem> items = FXCollections.observableArrayList();
+		ObservableList<FoodItem> items = FXCollections.observableArrayList();
 
-    String sql = "SELECT * FROM inventory";
+		String sql = "SELECT * FROM inventory";
 
-    try (Connection conn = getConnection();
-         PreparedStatement pstmt = conn.prepareStatement(sql);
-         ResultSet rs = pstmt.executeQuery()) {
+		try (Connection conn = getConnection();
+			PreparedStatement pstmt = conn.prepareStatement(sql);
+			ResultSet rs = pstmt.executeQuery()) {
 
-        while (rs.next()) {
-            FoodItem item = new FoodItem(
-                rs.getString("item_name"),
-                rs.getString("category"),
-                rs.getInt("quantity"),
-                rs.getString("expiration_date")
-            );
+			while (rs.next()) {
+				FoodItem item = new FoodItem(
+					rs.getString("item_name"),
+					rs.getString("category"),
+					rs.getInt("quantity"),
+					rs.getString("expiration_date")
+				);
 
-            items.add(item);
+				items.add(item);
+			}
+
+		} catch (SQLException e) {
+			System.out.println("Error retrieving inventory.");
+			e.printStackTrace();
+		}
+
+		return items;
+	}
+
+	public static void initializeRequestList() {
+		String createSQLTable = """
+				    CREATE TABLE IF NOT EXISTS need (
+				        id INTEGER PRIMARY KEY AUTOINCREMENT,
+				        item_name TEXT NOT NULL,
+				        category TEXT NOT NULL,
+				        quantity INTEGER NOT NULL,
+				        expiration_date TEXT
+				    );
+				""";
+				// SQL queries above to create db table with these specifications if not
+
+		try (Connection conn = getConnection();
+				Statement stmt = conn.createStatement()) {
+
+			stmt.execute(createSQLTable);
+			System.out.println("Database initialized successfully.");
+
+		} catch (SQLException e) {
+			System.out.println("Error: Could not initialize database.");
+			e.printStackTrace();
+		}
+	}
+
+	public static void insertNeed(FoodItem item) {
+		String sql = "INSERT INTO need(item_name, category, quantity, expiration_date) VALUES(?,?,?,?)";
+
+		try (Connection conn = getConnection();
+				PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+			pstmt.setString(1, item.getItemName());
+			pstmt.setString(2, item.getCategory());
+			pstmt.setInt(3, item.getQuantity());
+			pstmt.setString(4, item.getExpirationDate());
+
+			pstmt.executeUpdate();
+			System.out.println("Successfully inserted: " + item.getItemName());
+
+		} catch (SQLException e) {
+			System.out.println("Error inserting item.");
+			e.printStackTrace();
+		}
+	}
+
+	
+
+	public static List<String> getItemNames() {
+        List<String> items = new ArrayList<>();
+
+        String query = "SELECT item_name FROM need";
+
+        try (Connection conn = getConnection();
+             Statement stmt = conn.createStatement();
+             ResultSet rs = stmt.executeQuery(query)) {
+
+            while (rs.next()) {
+                items.add(rs.getString("item_name"));
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
 
-    } catch (SQLException e) {
-        System.out.println("Error retrieving inventory.");
-        e.printStackTrace();
+        return items;
     }
 
-    return items;
+		public static String findCategory(String what) {
+		String query = "SELECT category FROM need WHERE item_name = ?";
+
+		try (Connection conn = getConnection();
+			PreparedStatement pstmt = conn.prepareStatement(query)) {
+
+			pstmt.setString(1, what);
+			ResultSet rs = pstmt.executeQuery();
+
+			if (rs.next()) {
+				return rs.getString("category");
+			}
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+
+		return null; // or "Unknown"
+	}
 }
-	
-}
+

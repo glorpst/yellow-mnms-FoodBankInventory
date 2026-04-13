@@ -14,6 +14,7 @@ public class App extends Application {
     @Override
     public void start(Stage stage) throws IOException {
 		DatabaseHandler.initializeDatabase();
+        DatabaseHandler.initializeRequestList();
 
 		FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/foodbank/views/SignInScreen.fxml"));
 		Parent root = loader.load();

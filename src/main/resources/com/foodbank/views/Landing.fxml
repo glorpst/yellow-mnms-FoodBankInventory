@@ -92,7 +92,14 @@
                             <RowConstraints />
                               <RowConstraints />
                               <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
                               <RowConstraints vgrow="ALWAYS" />
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
+                              <RowConstraints />
                               <RowConstraints />
                               <RowConstraints />
                               <RowConstraints />
@@ -110,14 +117,14 @@
                               <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                           </rowConstraints>
                            <children>
-                              <TextField fx:id="itemNameField" promptText="e.g. Canned Tomatoes" translateY="-5.0" GridPane.rowIndex="2" />
-                              <TextField fx:id="quantityField" prefHeight="36.0" prefWidth="231.0" promptText="1" translateY="-20.0" GridPane.rowIndex="6" />
-                              <Label text="Category" textFill="#cbd5e1" GridPane.columnIndex="1" GridPane.rowIndex="1" />
-                              <Label text="Item Name" textFill="#cbd5e1" GridPane.rowIndex="1" />
-                              <ComboBox fx:id="categoryComboBox" prefHeight="19.0" prefWidth="150.0" promptText="N/A" translateY="-5.0" GridPane.columnIndex="1" GridPane.rowIndex="2" />
-                              <Label text="Quantity" textFill="#cbd5e1" GridPane.rowIndex="4" />
-                              <Label text="Expiration Date" textFill="#cbd5e1" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-                              <DatePicker fx:id="expirationDatePicker" translateY="-20.0" GridPane.columnIndex="1" GridPane.rowIndex="6" />
+                              <TextField fx:id="quantityField" prefHeight="36.0" prefWidth="231.0" promptText="1" translateY="-20.0" GridPane.rowIndex="9" />
+                              <Label text="Category" textFill="#cbd5e1" GridPane.columnIndex="1" GridPane.rowIndex="4" />
+                              <Label text="Item Name" textFill="#cbd5e1" GridPane.rowIndex="4" />
+                              <ComboBox fx:id="categoryComboBox" prefHeight="19.0" prefWidth="150.0" promptText="N/A" translateY="-5.0" GridPane.columnIndex="1" GridPane.rowIndex="5" />
+                              <Label text="Quantity" textFill="#cbd5e1" GridPane.rowIndex="7" />
+                              <Label text="Expiration Date" textFill="#cbd5e1" GridPane.columnIndex="1" GridPane.rowIndex="7" />
+                              <DatePicker fx:id="expirationDatePicker" translateY="-20.0" GridPane.columnIndex="1" GridPane.rowIndex="9" />
+                              <ComboBox fx:id="NameComboBox" onAction="#fillCategory" prefHeight="19.0" prefWidth="150.0" promptText="N/A" GridPane.rowIndex="5" />
                            </children>
                         </GridPane>
                         <Button fx:id="addItemButton" mnemonicParsing="false" onAction="#handleAddItem" style="-fx-background-color: #3b82f6; -fx-text-fill: white; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 8 16 8 16; -fx-font-weight: bold;" text="Add Item" />

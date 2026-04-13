@@ -66,8 +66,7 @@ public class AdminpgController {
 		}
 
 		FoodItem item = new FoodItem(itemName, category, quantity, expirationDate);
-		DatabaseHandler.insertFoodItem(item);
-		SessionManager.getInstance().addItem(item);
+		DatabaseHandler.insertNeed(item);
 		System.out.println("Item added: " + itemName);
 
 		// Clear fields after successful add
@@ -76,6 +75,7 @@ public class AdminpgController {
 		quantityField.clear();
 		expirationDatePicker.setValue(null);
 	}
+
 	@FXML
 	private void handleViewDonated() {
 		try {
