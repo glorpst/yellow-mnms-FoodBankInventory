@@ -1,17 +1,18 @@
-package com.foodbank.models;
+package com.foodbank.dao;
 
-import java.util.ArrayList;
 import java.sql.Connection;
 import java.sql.DriverManager;
-import java.util.List;
-
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
-
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
+
+import com.foodbank.models.FoodItem;
+
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 
 public class DatabaseHandler {
 
@@ -31,10 +32,8 @@ public class DatabaseHandler {
 	private ObservableList<FoodItem> sessionItems = FXCollections.observableArrayList();
 
 	public ObservableList<FoodItem> getSessionItems() {
-        return sessionItems;
-    }
-
-	
+		return sessionItems;
+	}
 
 	// this method runs once when the app boots up to ensure the db tables exist
 	public static void initializeDatabase() {
@@ -47,7 +46,7 @@ public class DatabaseHandler {
 				        expiration_date TEXT
 				    );
 				""";
-				// SQL queries above to create db table with these specifications if not
+		// SQL queries above to create db table with these specifications if not
 
 		try (Connection conn = getConnection();
 				Statement stmt = conn.createStatement()) {
@@ -82,9 +81,8 @@ public class DatabaseHandler {
 		}
 	}
 
-	
-
-	// reads all the data in the template database for now, mostly to test that things work
+	// reads all the data in the template database for now, mostly to test that
+	// things work
 	public static List<FoodItem> getAllInventory() {
 		String sql = "SELECT * FROM inventory";
 		List<FoodItem> inventoryList = new ArrayList<>();
@@ -118,16 +116,15 @@ public class DatabaseHandler {
 		String sql = "SELECT * FROM inventory";
 
 		try (Connection conn = getConnection();
-			PreparedStatement pstmt = conn.prepareStatement(sql);
-			ResultSet rs = pstmt.executeQuery()) {
+				PreparedStatement pstmt = conn.prepareStatement(sql);
+				ResultSet rs = pstmt.executeQuery()) {
 
 			while (rs.next()) {
 				FoodItem item = new FoodItem(
-					rs.getString("item_name"),
-					rs.getString("category"),
-					rs.getInt("quantity"),
-					rs.getString("expiration_date")
-				);
+						rs.getString("item_name"),
+						rs.getString("category"),
+						rs.getInt("quantity"),
+						rs.getString("expiration_date"));
 
 				items.add(item);
 			}
@@ -150,7 +147,7 @@ public class DatabaseHandler {
 				        expiration_date TEXT
 				    );
 				""";
-				// SQL queries above to create db table with these specifications if not
+		// SQL queries above to create db table with these specifications if not
 
 		try (Connection conn = getConnection();
 				Statement stmt = conn.createStatement()) {
@@ -184,37 +181,35 @@ public class DatabaseHandler {
 		}
 	}
 
-	
-
 	public static List<String> getItemNames(String tableName) {
 		if (!tableName.matches("need") && !tableName.matches("inventory")) {
 			throw new IllegalArgumentException("Invalid table name");
 		}
 
-        List<String> items = new ArrayList<>();
+		List<String> items = new ArrayList<>();
 
-        String query = "SELECT item_name FROM " + tableName;
+		String query = "SELECT item_name FROM " + tableName;
 
-        try (Connection conn = getConnection();
-             Statement stmt = conn.createStatement();
-             ResultSet rs = stmt.executeQuery(query)) {
+		try (Connection conn = getConnection();
+				Statement stmt = conn.createStatement();
+				ResultSet rs = stmt.executeQuery(query)) {
 
-            while (rs.next()) {
-                items.add(rs.getString("item_name"));
-            }
+			while (rs.next()) {
+				items.add(rs.getString("item_name"));
+			}
 
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
 
-        return items;
-    }
+		return items;
+	}
 
 	public static String findCategory(String what) {
 		String query = "SELECT category FROM need WHERE item_name = ?";
 
 		try (Connection conn = getConnection();
-			PreparedStatement pstmt = conn.prepareStatement(query)) {
+				PreparedStatement pstmt = conn.prepareStatement(query)) {
 
 			pstmt.setString(1, what);
 			ResultSet rs = pstmt.executeQuery();
@@ -234,7 +229,7 @@ public class DatabaseHandler {
 		String query = "DELETE FROM need WHERE item_name = ?";
 
 		try (Connection conn = getConnection();
-			PreparedStatement pstmt = conn.prepareStatement(query)) {
+				PreparedStatement pstmt = conn.prepareStatement(query)) {
 
 			pstmt.setString(1, what);
 			int rowsAffected = pstmt.executeUpdate();
@@ -252,7 +247,7 @@ public class DatabaseHandler {
 		String query = "DELETE FROM inventory WHERE item_name = ?";
 
 		try (Connection conn = getConnection();
-			PreparedStatement pstmt = conn.prepareStatement(query)) {
+				PreparedStatement pstmt = conn.prepareStatement(query)) {
 
 			pstmt.setString(1, what);
 			int rowsAffected = pstmt.executeUpdate();
@@ -270,7 +265,7 @@ public class DatabaseHandler {
 		String query = "DELETE FROM need";
 
 		try (Connection conn = getConnection();
-			PreparedStatement pstmt = conn.prepareStatement(query)) {
+				PreparedStatement pstmt = conn.prepareStatement(query)) {
 
 			int rowsAffected = pstmt.executeUpdate();
 			return rowsAffected >= 0; // valid execution
@@ -286,7 +281,7 @@ public class DatabaseHandler {
 		String query = "DELETE FROM inventory";
 
 		try (Connection conn = getConnection();
-			PreparedStatement pstmt = conn.prepareStatement(query)) {
+				PreparedStatement pstmt = conn.prepareStatement(query)) {
 
 			int rowsAffected = pstmt.executeUpdate();
 			return rowsAffected >= 0; // valid execution
@@ -298,6 +293,4 @@ public class DatabaseHandler {
 		return false;
 	}
 
-
 }
-

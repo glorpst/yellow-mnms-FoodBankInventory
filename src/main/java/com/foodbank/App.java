@@ -1,13 +1,14 @@
 package com.foodbank;
 
+import java.io.IOException;
+
+import com.foodbank.dao.DatabaseHandler;
+
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
-import java.io.IOException;
-
-import com.foodbank.models.DatabaseHandler;
 
 public class App extends Application {
 

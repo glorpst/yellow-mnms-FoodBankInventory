@@ -1,33 +1,17 @@
 package com.foodbank.controllers;
-import com.foodbank.models.DatabaseHandler;
-import javafx.event.ActionEvent;
+import com.foodbank.dao.DatabaseHandler;
+import com.foodbank.models.FoodItem;
+import com.foodbank.services.SessionManager;
+
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.TextField;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-import javafx.collections.ObservableList;
-
-import java.sql.CallableStatement;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.List;
-
-import com.foodbank.SessionManager;
-
-import com.foodbank.models.DatabaseHandler;
-import com.foodbank.models.FoodItem;
 
 
 public class LandingController {

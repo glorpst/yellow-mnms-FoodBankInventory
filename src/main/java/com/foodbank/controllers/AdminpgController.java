@@ -1,23 +1,17 @@
 package com.foodbank.controllers;
 
-import javafx.event.ActionEvent;
+import com.foodbank.dao.DatabaseHandler;
+import com.foodbank.models.FoodItem;
+import com.foodbank.services.SessionManager;
+
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.ComboBox;
-import javafx.scene.control.TextField;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-import javafx.collections.ObservableList;
-import com.foodbank.SessionManager;
-
-import com.foodbank.models.DatabaseHandler;
-import com.foodbank.models.FoodItem;
 
 
 public class AdminpgController {
@@ -27,7 +21,6 @@ public class AdminpgController {
 	@FXML private ComboBox<String> deleteInvBox;
 	@FXML private ComboBox<String> deleteNeedBox;
 	
-
 
 
 	@FXML
@@ -49,18 +42,18 @@ public class AdminpgController {
 		SessionManager.getInstance().setCurrentUserName(name);
 		userNameLabel.setText(name);
 	}
+
 	// matches the "On Action" value in Scene Builder
 	@FXML
 	private void handleAddItem() {
-		if (itemNameField == null ) return;
+		if (itemNameField == null || itemNameField.getText().trim().isEmpty()) return;
+
 		String itemName = itemNameField.getText().trim();
 		String category = categoryComboBox.getValue();
 
-
 		FoodItem item = new FoodItem(itemName, category, 1, "1/1/1");
-		DatabaseHandler.insertNeed(item);
+		DatabaseHandler.insertFoodItem(item);
 		System.out.println("Item added: " + itemName);
-		deleteNeedBox.getItems().setAll(DatabaseHandler.getItemNames("need"));
 
 		// Clear fields after successful add
 		itemNameField.clear();

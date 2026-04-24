@@ -1,8 +1,9 @@
-package com.foodbank;
+package com.foodbank.services;
+
+import com.foodbank.models.FoodItem;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import com.foodbank.models.FoodItem;
 
 public class SessionManager {
 
