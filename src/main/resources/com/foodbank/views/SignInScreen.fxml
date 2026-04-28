@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Rectangle?>
+
+<BorderPane fx:controller="com.foodbank.controllers.SignInController"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            styleClass="app-root">
+    <top>
+        <HBox alignment="CENTER_LEFT" prefHeight="56.0" spacing="12.0" styleClass="top-header">
+            <padding>
+                <Insets left="24.0" right="24.0"/>
+            </padding>
+            <Rectangle arcHeight="10.0" arcWidth="10.0" height="26.0" styleClass="brand-mark" width="26.0"/>
+            <Label styleClass="brand-title" text="Food Pantry Donation System"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <HBox alignment="CENTER" spacing="8.0" styleClass="header-user-pill">
+                <Circle radius="14.0" styleClass="avatar-circle"/>
+                <Label fx:id="userNameLabel" styleClass="header-user-label" text="Not Signed In"/>
+            </HBox>
+        </HBox>
+    </top>
+    <center>
+        <StackPane styleClass="app-surface">
+            <VBox maxWidth="420.0" spacing="14.0" styleClass="card sign-in-card">
+                <Rectangle arcHeight="12.0" arcWidth="12.0" height="52.0" styleClass="brand-mark" width="52.0"/>
+                <Label styleClass="page-title" text="Welcome back"/>
+                <Label styleClass="muted-label" text="Sign in to access the donor or admin portal"/>
+                <VBox spacing="8.0">
+                    <Label styleClass="field-label" text="Your name"/>
+                    <TextField fx:id="nameField" promptText="Enter your full name" styleClass="text-input"/>
+                </VBox>
+                <VBox spacing="8.0">
+                    <Label styleClass="field-label" text="Admin password"/>
+                    <PasswordField fx:id="passwordField" promptText="Leave blank for donor access" styleClass="text-input"/>
+                </VBox>
+                <Button fx:id="signInButton" mnemonicParsing="false" onAction="#handleSignIn" styleClass="primary-button" text="Sign In"/>
+            </VBox>
+        </StackPane>
+    </center>
+</BorderPane>

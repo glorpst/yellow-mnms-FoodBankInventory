@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Rectangle?>
+
+<BorderPane fx:controller="com.foodbank.controllers.RecipientsController"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            styleClass="app-root">
+    <top>
+        <HBox alignment="CENTER_LEFT" prefHeight="56.0" spacing="12.0" styleClass="top-header">
+            <padding>
+                <Insets left="24.0" right="24.0"/>
+            </padding>
+            <Rectangle arcHeight="10.0" arcWidth="10.0" height="26.0" styleClass="brand-mark" width="26.0"/>
+            <Label styleClass="brand-title" text="Food Pantry Donation System"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <HBox alignment="CENTER" spacing="8.0" styleClass="header-user-pill">
+                <Circle radius="14.0" styleClass="avatar-circle"/>
+                <Label fx:id="userNameLabel" styleClass="header-user-label" text="Not Signed In"/>
+            </HBox>
+            <Button mnemonicParsing="false" onAction="#handleSignOut" styleClass="secondary-button" text="Sign Out"/>
+        </HBox>
+    </top>
+    <left>
+        <VBox prefWidth="220.0" spacing="8.0" styleClass="sidebar">
+            <padding>
+                <Insets bottom="18.0" left="18.0" right="18.0" top="20.0"/>
+            </padding>
+            <Label styleClass="sidebar-label" text="NAVIGATION"/>
+            <Button mnemonicParsing="false" onAction="#handleViewDonor" styleClass="sidebar-button" text="Donations"/>
+            <Button mnemonicParsing="false" onAction="#handleViewItems" styleClass="sidebar-button" text="Items Donated"/>
+            <Button mnemonicParsing="false" onAction="#handleViewLunchMenu" styleClass="sidebar-button" text="Lunch Menu"/>
+            <Button mnemonicParsing="false" onAction="#handleViewDashboard" styleClass="sidebar-button" text="Dashboard"/>
+            <Button mnemonicParsing="false" styleClass="sidebar-button sidebar-button-active" text="Recipients"/>
+        </VBox>
+    </left>
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="content-scroll">
+            <content>
+                <VBox spacing="20.0" styleClass="content-pane">
+                    <padding>
+                        <Insets bottom="24.0" left="24.0" right="24.0" top="24.0"/>
+                    </padding>
+                    <Label styleClass="page-title" text="Recipients"/>
+                    <Label styleClass="muted-label" text="Search recipients created by distributed inventory items"/>
+                    <VBox spacing="14.0" styleClass="card">
+                        <HBox spacing="12.0">
+                            <TextField fx:id="recipientSearchField" promptText="Search recipients by name" styleClass="text-input" HBox.hgrow="ALWAYS"/>
+                            <DatePicker fx:id="searchDatePicker" promptText="Optional date" styleClass="text-input"/>
+                            <Button mnemonicParsing="false" onAction="#handleSearch" styleClass="primary-button" text="Search"/>
+                        </HBox>
+                        <Label fx:id="recipientResultsLabel" styleClass="info-badge" text="0 recipient records"/>
+                        <TableView fx:id="recipientsTable" prefHeight="560.0" styleClass="inventory-table">
+                            <columns>
+                                <TableColumn fx:id="recipientNameColumn" prefWidth="220.0" text="Recipient"/>
+                                <TableColumn fx:id="recipientDateColumn" prefWidth="150.0" text="Date"/>
+                                <TableColumn fx:id="recipientItemColumn" prefWidth="240.0" text="Item"/>
+                                <TableColumn fx:id="recipientQuantityColumn" prefWidth="100.0" text="Qty"/>
+                                <TableColumn fx:id="recipientCategoryColumn" prefWidth="180.0" text="Category"/>
+                            </columns>
+                        </TableView>
+                    </VBox>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>
