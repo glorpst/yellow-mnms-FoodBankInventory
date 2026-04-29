@@ -60,7 +60,7 @@
                         <Label fx:id="itemCountLabel" styleClass="info-badge" text="0 items"/>
                         <Label fx:id="wasteRiskLabel" styleClass="warning-badge" text="Waste Risk: 0"/>
                     </HBox>
-                    <Label fx:id="categorySummaryLabel" styleClass="info-badge" text="Category Summary"/>
+                    <Label fx:id="categorySummaryLabel" styleClass="muted-label" text="Category Summary" wrapText="true"/>
                     <VBox spacing="14.0" styleClass="card">
                         <TextField fx:id="searchField" promptText="Search by item name or category" styleClass="text-input"/>
                         <TableView fx:id="donatedTable" prefHeight="580.0" styleClass="inventory-table">

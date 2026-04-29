@@ -19,11 +19,11 @@ public final class NavigationHelper {
         Parent root = loader.load();
         Scene scene = new Scene(root);
         scene.getStylesheets().add(NavigationHelper.class.getResource("/styles/main.css").toExternalForm());
+        root.applyCss();
 
         stage.setScene(scene);
         stage.setWidth(width);
         stage.setHeight(height);
-        stage.show();
         return loader;
     }
 }

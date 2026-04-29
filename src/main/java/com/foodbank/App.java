@@ -15,10 +15,11 @@ public class App extends Application {
         Parent root = FXMLLoader.load(getClass().getResource("/com/foodbank/views/SignInScreen.fxml"));
         Scene scene = new Scene(root, 1400, 900);
         scene.getStylesheets().add(getClass().getResource("/styles/main.css").toExternalForm());
+        root.applyCss();
 
         stage.setTitle("Food Bank Inventory System");
-        stage.setScene(scene);
         stage.setMaximized(true);
+        stage.setScene(scene);
         stage.show();
     }
 

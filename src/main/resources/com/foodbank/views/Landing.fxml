@@ -58,7 +58,7 @@
                     </padding>
                     <Label styleClass="page-title" text="Donation Intake"/>
                     <Label styleClass="muted-label" text="Submit food donations below"/>
-                    <Label fx:id="categorySummaryLabel" styleClass="info-badge" text="Category Summary"/>
+                    <Label fx:id="categorySummaryLabel" styleClass="muted-label" text="Category Summary" wrapText="true"/>
                     <VBox spacing="18.0" styleClass="card">
                         <Label styleClass="card-title" text="What Do You Want to Donate?"/>
                         <GridPane hgap="16.0" vgap="16.0">

@@ -59,28 +59,28 @@
                     </padding>
                     <Label styleClass="page-title" text="Dashboard"/>
                     <Label styleClass="muted-label" text="Shared inventory, waste prevention, and distribution workflow"/>
-                    <Label fx:id="categorySummaryLabel" styleClass="info-badge" text="Category Summary"/>
+                    <Label fx:id="categorySummaryLabel" styleClass="muted-label" text="Category Summary" wrapText="true"/>
                     <HBox spacing="16.0">
-                        <VBox prefWidth="180.0" spacing="6.0" styleClass="metric-card">
+                        <VBox HBox.hgrow="ALWAYS" spacing="6.0" styleClass="metric-card">
                             <Label styleClass="field-label" text="Total Donated"/>
                             <Label fx:id="totalDonatedLabel" styleClass="metric-value" text="0"/>
                         </VBox>
-                        <VBox prefWidth="180.0" spacing="6.0" styleClass="metric-card">
+                        <VBox HBox.hgrow="ALWAYS" spacing="6.0" styleClass="metric-card">
                             <Label styleClass="field-label" text="Total Items In Inventory"/>
                             <Label fx:id="totalInventoryLabel" styleClass="metric-value" text="0"/>
                         </VBox>
-                        <VBox prefWidth="180.0" spacing="6.0" styleClass="metric-card">
+                        <VBox HBox.hgrow="ALWAYS" spacing="6.0" styleClass="metric-card">
                             <Label styleClass="field-label" text="Items Expiring Soon"/>
                             <Label fx:id="itemsExpiringSoonLabel" styleClass="metric-value" text="0"/>
                         </VBox>
-                        <VBox prefWidth="180.0" spacing="6.0" styleClass="metric-card">
+                        <VBox HBox.hgrow="ALWAYS" spacing="6.0" styleClass="metric-card">
                             <Label styleClass="field-label" text="Total Distributions"/>
                             <Label fx:id="totalDistributionsLabel" styleClass="metric-value" text="0"/>
                         </VBox>
                     </HBox>
                     <HBox spacing="12.0">
                         <Label fx:id="wasteRiskLabel" styleClass="warning-badge" text="Waste Risk: 0"/>
-                        <Label fx:id="expiringSoonLabel" styleClass="info-badge" text="Expiring Soon"/>
+                        <Label fx:id="expiringSoonLabel" styleClass="muted-label" text="Expiring Soon" wrapText="true" HBox.hgrow="ALWAYS"/>
                     </HBox>
                     <HBox spacing="20.0">
                         <VBox HBox.hgrow="ALWAYS" spacing="14.0" styleClass="card">
