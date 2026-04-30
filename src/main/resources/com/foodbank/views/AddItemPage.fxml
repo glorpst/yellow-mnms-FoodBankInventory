@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="content-scroll"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.foodbank.controllers.LandingController">
+    <content>
+        <VBox spacing="20.0" styleClass="content-pane">
+            <padding>
+                <Insets bottom="32.0" left="28.0" right="28.0" top="28.0"/>
+            </padding>
+
+            <Label styleClass="page-title" text="Add Item"/>
+            <Label styleClass="muted-label" text="Submit food donations and see a live preview before saving"/>
+
+            <HBox spacing="24.0">
+                <!-- Form card -->
+                <VBox HBox.hgrow="ALWAYS" spacing="18.0" styleClass="card">
+                    <Label styleClass="card-title" text="Donation Details"/>
+                    <GridPane hgap="16.0" vgap="16.0">
+                        <columnConstraints>
+                            <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0"/>
+                            <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0"/>
+                        </columnConstraints>
+                        <VBox GridPane.columnIndex="0" GridPane.rowIndex="0" spacing="8.0">
+                            <Label styleClass="field-label" text="Item Name"/>
+                            <TextField fx:id="itemNameField" promptText="e.g. Canned Tomatoes" styleClass="text-input"/>
+                        </VBox>
+                        <VBox GridPane.columnIndex="1" GridPane.rowIndex="0" spacing="8.0">
+                            <Label styleClass="field-label" text="Category"/>
+                            <ComboBox fx:id="categoryComboBox" promptText="Select category"
+                                      styleClass="text-input" maxWidth="Infinity"/>
+                        </VBox>
+                        <VBox GridPane.columnIndex="0" GridPane.rowIndex="1" spacing="8.0">
+                            <Label styleClass="field-label" text="Quantity"/>
+                            <TextField fx:id="quantityField" promptText="1" styleClass="text-input"/>
+                        </VBox>
+                        <VBox GridPane.columnIndex="1" GridPane.rowIndex="1" spacing="8.0">
+                            <Label styleClass="field-label" text="Expiration Date"/>
+                            <DatePicker fx:id="expirationDatePicker" styleClass="text-input" maxWidth="Infinity"/>
+                        </VBox>
+                    </GridPane>
+                    <HBox alignment="CENTER_RIGHT">
+                        <Button mnemonicParsing="false" onAction="#handleAddItem"
+                                styleClass="primary-button" text="Save Item"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Preview card -->
+                <VBox prefWidth="300.0" spacing="14.0" styleClass="card">
+                    <Label styleClass="card-title" text="Preview"/>
+                    <Label fx:id="previewNameLabel" styleClass="page-title" text="Item Name" wrapText="true"/>
+                    <Label fx:id="previewCategoryLabel" styleClass="muted-label" text="Category: —"/>
+                    <Label fx:id="previewQuantityLabel" styleClass="muted-label" text="Quantity: —"/>
+                    <Label fx:id="previewExpirationLabel" styleClass="muted-label" text="Expires: —"/>
+                    <Region VBox.vgrow="ALWAYS"/>
+                    <Label styleClass="muted-label" wrapText="true"
+                           text="Fill in the form on the left and the preview updates in real time."/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </content>
+</ScrollPane>

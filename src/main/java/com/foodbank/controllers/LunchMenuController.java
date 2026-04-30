@@ -21,18 +21,11 @@ import java.util.Optional;
 public class LunchMenuController extends AbstractPageController {
     private final MealGeneratorService mealGeneratorService = new MealGeneratorService();
 
-    @FXML
-    private Label userNameLabel;
-
-    @FXML
-    private VBox mealsContainer;
-
-    @FXML
-    private Label menuStatusLabel;
+    @FXML private VBox mealsContainer;
+    @FXML private Label menuStatusLabel;
 
     @FXML
     public void initialize() {
-        updateSessionDisplay();
     }
 
     @Override
@@ -43,40 +36,10 @@ public class LunchMenuController extends AbstractPageController {
         renderMeals();
     }
 
-    @Override
-    public void updateSessionDisplay() {
-        updateSessionLabel(userNameLabel);
-    }
-
     @FXML
     private void handleRefreshMenu() {
         generateMenu();
         renderMeals();
-    }
-
-    @FXML
-    private void handleViewDonor() {
-        navigate(mealsContainer, "/com/foodbank/views/Landing.fxml");
-    }
-
-    @FXML
-    private void handleViewItems() {
-        navigate(mealsContainer, "/com/foodbank/views/ItemsDonated.fxml");
-    }
-
-    @FXML
-    private void handleViewDashboard() {
-        navigate(mealsContainer, "/com/foodbank/views/AdminDashboard.fxml");
-    }
-
-    @FXML
-    private void handleViewRecipients() {
-        navigate(mealsContainer, "/com/foodbank/views/Recipients.fxml");
-    }
-
-    @FXML
-    private void handleSignOut() {
-        signOut(mealsContainer);
     }
 
     private void generateMenu() {
@@ -120,29 +83,31 @@ public class LunchMenuController extends AbstractPageController {
             fruit.getStyleClass().add("meal-detail");
             drink.getStyleClass().add("meal-detail");
 
-            Label spotsLabel = new Label("Spots Remaining: " + meal.getWaitlistManager().getSpotsRemaining());
-            Label reservationsLabel = new Label("Reservations: " + meal.getWaitlistManager().getReservationCount() + "/" + meal.getWaitlistManager().getCapacity());
-            Label waitlistLabel = new Label("Waitlist Size: " + meal.getWaitlistManager().getWaitlistSize());
+            Label spotsLabel = new Label("Spots: " + meal.getWaitlistManager().getSpotsRemaining());
+            Label reservationsLabel = new Label("Reserved: " + meal.getWaitlistManager().getReservationCount()
+                    + "/" + meal.getWaitlistManager().getCapacity());
+            Label waitlistLabel = new Label("Waitlist: " + meal.getWaitlistManager().getWaitlistSize());
             spotsLabel.getStyleClass().add("info-badge");
-            reservationsLabel.getStyleClass().add("info-badge");
+            reservationsLabel.getStyleClass().add("success-badge");
             waitlistLabel.getStyleClass().add("warning-badge");
 
             HBox statsRow = new HBox(10, spotsLabel, reservationsLabel, waitlistLabel);
             statsRow.setPadding(new Insets(4, 0, 4, 0));
 
-            Button addPersonButton = new Button("Add Person");
-            addPersonButton.getStyleClass().add("primary-button");
-            addPersonButton.setOnAction(event -> handleAddPerson(meal));
-
             Label queuePreview = new Label(buildWaitlistPreview(meal));
             queuePreview.getStyleClass().add("muted-label");
             queuePreview.setWrapText(true);
+
+            Button addPersonButton = new Button("Add Person");
+            addPersonButton.getStyleClass().add("primary-button");
+            addPersonButton.setOnAction(event -> handleAddPerson(meal));
 
             HBox footer = new HBox();
             HBox.setHgrow(addPersonButton, Priority.NEVER);
             footer.getChildren().add(addPersonButton);
 
-            card.getChildren().addAll(mealName, description, main, side, fruit, drink, statsRow, queuePreview, footer);
+            card.getChildren().addAll(mealName, description, main, side, fruit, drink,
+                    statsRow, queuePreview, footer);
             mealsContainer.getChildren().add(card);
         }
     }
@@ -154,9 +119,7 @@ public class LunchMenuController extends AbstractPageController {
         dialog.setContentText("Name:");
 
         Optional<String> result = dialog.showAndWait();
-        if (result.isEmpty()) {
-            return;
-        }
+        if (result.isEmpty()) return;
 
         String name = result.get().trim();
         if (name.isBlank()) {
@@ -172,9 +135,7 @@ public class LunchMenuController extends AbstractPageController {
     }
 
     private String buildWaitlistPreview(Meal meal) {
-        if (meal.getWaitlistManager().getWaitlistSize() == 0) {
-            return "Waitlist: empty";
-        }
+        if (meal.getWaitlistManager().getWaitlistSize() == 0) return "Waitlist: empty";
         return "Waitlist: " + String.join(", ", meal.getWaitlistManager().getWaitlistNames());
     }
 }

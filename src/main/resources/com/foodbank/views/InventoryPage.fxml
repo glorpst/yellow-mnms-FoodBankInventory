@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="content-scroll"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.foodbank.controllers.ItemsDonatedController">
+    <content>
+        <VBox spacing="20.0" styleClass="content-pane">
+            <padding>
+                <Insets bottom="32.0" left="28.0" right="28.0" top="28.0"/>
+            </padding>
+
+            <Label styleClass="page-title" text="Inventory"/>
+
+            <HBox alignment="CENTER_LEFT" spacing="12.0">
+                <Label fx:id="inventoryCountLabel" styleClass="info-badge" text="0 items"/>
+                <Label fx:id="inventorySummaryLabel" styleClass="muted-label" wrapText="true" HBox.hgrow="ALWAYS"/>
+            </HBox>
+
+            <VBox spacing="14.0" styleClass="card">
+                <HBox spacing="12.0">
+                    <TextField fx:id="searchField" promptText="Search by item name or category…"
+                               styleClass="text-input" HBox.hgrow="ALWAYS"/>
+                    <ComboBox fx:id="categoryComboBox" prefWidth="180.0" styleClass="text-input"/>
+                    <ComboBox fx:id="statusComboBox" prefWidth="160.0" styleClass="text-input"/>
+                </HBox>
+                <TableView fx:id="inventoryTable" prefHeight="560.0" styleClass="inventory-table">
+                    <columns>
+                        <TableColumn fx:id="itemNameColumn" prefWidth="200.0" text="Item"/>
+                        <TableColumn fx:id="categoryColumn" prefWidth="130.0" text="Category"/>
+                        <TableColumn fx:id="quantityColumn" prefWidth="90.0" text="Quantity"/>
+                        <TableColumn fx:id="expirationDateColumn" prefWidth="150.0" text="Expiration"/>
+                        <TableColumn fx:id="statusColumn" prefWidth="120.0" text="Status"/>
+                        <TableColumn fx:id="actionsColumn" prefWidth="290.0" text="Actions"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </VBox>
+    </content>
+</ScrollPane>

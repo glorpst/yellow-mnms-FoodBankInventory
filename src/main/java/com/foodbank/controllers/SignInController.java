@@ -15,14 +15,9 @@ import java.io.IOException;
 public class SignInController {
     private static final String ADMIN_PASSWORD = "admin123";
 
-    @FXML
-    private TextField nameField;
-
-    @FXML
-    private PasswordField passwordField;
-
-    @FXML
-    private Label userNameLabel;
+    @FXML private TextField nameField;
+    @FXML private PasswordField passwordField;
+    @FXML private Label userNameLabel;
 
     @FXML
     private void handleSignIn() {
@@ -36,26 +31,27 @@ public class SignInController {
 
         SessionManager sessionManager = SessionManager.getInstance();
         Stage stage = (Stage) nameField.getScene().getWindow();
-        try {
-            if (!password.isEmpty()) {
-                if (!ADMIN_PASSWORD.equals(password)) {
-                    showError("Admin password is incorrect.");
-                    return;
-                }
-                sessionManager.signIn(name, UserRole.ADMIN);
-                FXMLLoader loader = NavigationHelper.changeScene(stage, "/com/foodbank/views/AdminDashboard.fxml");
-                PageController controller = loader.getController();
-                controller.updateSessionDisplay();
-                controller.refreshView();
-            } else {
-                sessionManager.signIn(name, UserRole.STAFF);
-                FXMLLoader loader = NavigationHelper.changeScene(stage, "/com/foodbank/views/Landing.fxml");
-                PageController controller = loader.getController();
-                controller.updateSessionDisplay();
-                controller.refreshView();
+
+        UserRole role;
+        if (!password.isEmpty()) {
+            if (!ADMIN_PASSWORD.equals(password)) {
+                showError("Admin password is incorrect.");
+                return;
             }
-        } catch (IOException exception) {
-            showError("Unable to open the requested page.");
+            role = UserRole.ADMIN;
+        } else {
+            role = UserRole.STAFF;
+        }
+
+        sessionManager.signIn(name, role);
+
+        try {
+            FXMLLoader loader = NavigationHelper.loadScene(stage, "/com/foodbank/views/MainLayout.fxml");
+            MainLayoutController controller = loader.getController();
+            controller.updateSessionDisplay();
+            controller.showPage(role == UserRole.ADMIN ? AppPage.DASHBOARD : AppPage.ADD_ITEM);
+        } catch (IOException e) {
+            showError("Unable to open the main workspace.");
         }
     }
 

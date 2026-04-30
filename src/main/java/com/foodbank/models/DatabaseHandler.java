@@ -390,6 +390,38 @@ public class DatabaseHandler {
         }
     }
 
+    public static List<FoodItem> getRecentInventoryItems(int limit) {
+        List<FoodItem> items = new ArrayList<>();
+        String sql = """
+                SELECT id, item_name, category, quantity, expiration_date, calories, protein_g, carbs_g, fat_g
+                FROM inventory
+                ORDER BY id DESC
+                LIMIT ?
+                """;
+        try (Connection connection = getConnection(); PreparedStatement statement = connection.prepareStatement(sql)) {
+            statement.setInt(1, limit);
+            try (ResultSet resultSet = statement.executeQuery()) {
+                while (resultSet.next()) {
+                    FoodItem item = new FoodItem(
+                            resultSet.getInt("id"),
+                            resultSet.getString("item_name"),
+                            resultSet.getString("category"),
+                            resultSet.getInt("quantity"),
+                            resultSet.getString("expiration_date")
+                    );
+                    item.setCalories(resultSet.getInt("calories"));
+                    item.setProteinG(resultSet.getInt("protein_g"));
+                    item.setCarbsG(resultSet.getInt("carbs_g"));
+                    item.setFatG(resultSet.getInt("fat_g"));
+                    items.add(item);
+                }
+            }
+            return items;
+        } catch (SQLException exception) {
+            throw new RuntimeException("Failed to fetch recent inventory items", exception);
+        }
+    }
+
     public static List<FoodItem> getExpiringSoonItems(int days) {
         List<FoodItem> items = new ArrayList<>();
         LocalDate limit = LocalDate.now().plusDays(days);

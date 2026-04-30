@@ -14,35 +14,16 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import java.time.LocalDate;
 
 public class RecipientsController extends AbstractPageController {
-    @FXML
-    private Label userNameLabel;
 
-    @FXML
-    private TextField recipientSearchField;
-
-    @FXML
-    private DatePicker searchDatePicker;
-
-    @FXML
-    private TableView<RecipientRecord> recipientsTable;
-
-    @FXML
-    private TableColumn<RecipientRecord, String> recipientNameColumn;
-
-    @FXML
-    private TableColumn<RecipientRecord, String> recipientDateColumn;
-
-    @FXML
-    private TableColumn<RecipientRecord, String> recipientItemColumn;
-
-    @FXML
-    private TableColumn<RecipientRecord, Integer> recipientQuantityColumn;
-
-    @FXML
-    private TableColumn<RecipientRecord, String> recipientCategoryColumn;
-
-    @FXML
-    private Label recipientResultsLabel;
+    @FXML private TextField recipientSearchField;
+    @FXML private DatePicker searchDatePicker;
+    @FXML private TableView<RecipientRecord> recipientsTable;
+    @FXML private TableColumn<RecipientRecord, String> recipientNameColumn;
+    @FXML private TableColumn<RecipientRecord, String> recipientDateColumn;
+    @FXML private TableColumn<RecipientRecord, String> recipientItemColumn;
+    @FXML private TableColumn<RecipientRecord, Integer> recipientQuantityColumn;
+    @FXML private TableColumn<RecipientRecord, String> recipientCategoryColumn;
+    @FXML private Label recipientResultsLabel;
 
     @FXML
     public void initialize() {
@@ -51,7 +32,9 @@ public class RecipientsController extends AbstractPageController {
         recipientItemColumn.setCellValueFactory(new PropertyValueFactory<>("itemName"));
         recipientQuantityColumn.setCellValueFactory(new PropertyValueFactory<>("quantity"));
         recipientCategoryColumn.setCellValueFactory(new PropertyValueFactory<>("category"));
-        updateSessionDisplay();
+
+        recipientSearchField.textProperty().addListener((obs, old, newVal) -> runSearch());
+        searchDatePicker.valueProperty().addListener((obs, old, newVal) -> runSearch());
     }
 
     @Override
@@ -59,46 +42,20 @@ public class RecipientsController extends AbstractPageController {
         runSearch();
     }
 
-    @Override
-    public void updateSessionDisplay() {
-        updateSessionLabel(userNameLabel);
-    }
-
     @FXML
     private void handleSearch() {
         runSearch();
     }
 
-    @FXML
-    private void handleViewDashboard() {
-        navigate(recipientsTable, "/com/foodbank/views/AdminDashboard.fxml");
-    }
-
-    @FXML
-    private void handleViewDonor() {
-        navigate(recipientsTable, "/com/foodbank/views/Landing.fxml");
-    }
-
-    @FXML
-    private void handleViewItems() {
-        navigate(recipientsTable, "/com/foodbank/views/ItemsDonated.fxml");
-    }
-
-    @FXML
-    private void handleViewLunchMenu() {
-        navigate(recipientsTable, "/com/foodbank/views/LunchMenu.fxml");
-    }
-
-    @FXML
-    private void handleSignOut() {
-        signOut(recipientsTable);
-    }
-
     private void runSearch() {
-        String nameQuery = recipientSearchField.getText() == null ? "" : recipientSearchField.getText().trim();
+        String localQuery = recipientSearchField.getText() == null ? "" : recipientSearchField.getText().trim();
+        String topQuery = mainLayoutController != null ? mainLayoutController.getTopSearchText() : "";
+        String nameQuery = !localQuery.isEmpty() ? localQuery : topQuery;
         LocalDate selectedDate = searchDatePicker.getValue();
-        var results = FXCollections.observableArrayList(DatabaseHandler.searchRecipients(nameQuery, selectedDate));
+
+        var results = FXCollections.observableArrayList(
+                DatabaseHandler.searchRecipients(nameQuery, selectedDate));
         recipientsTable.setItems(results);
-        recipientResultsLabel.setText(results.size() + " recipient records");
+        recipientResultsLabel.setText(results.size() + " recipient record" + (results.size() == 1 ? "" : "s"));
     }
 }
