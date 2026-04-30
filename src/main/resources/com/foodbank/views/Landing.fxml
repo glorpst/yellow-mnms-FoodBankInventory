@@ -11,128 +11,84 @@
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
 <?import javafx.scene.layout.Region?>
-<?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Circle?>
-<?import javafx.scene.text.Font?>
+<?import javafx.scene.shape.Rectangle?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="635.0" prefWidth="749.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.foodbank.controllers.LandingController">
-   <top>
-      <HBox prefHeight="70.0" prefWidth="846.0" style="-fx-background-color: #1f3a5f;" BorderPane.alignment="CENTER_LEFT">
-         <children>
-            <Label prefHeight="27.0" prefWidth="362.0" style="-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;" text="Food Pantry Donation System">
-               <HBox.margin>
-                  <Insets top="20.0" />
-               </HBox.margin>
-            </Label>
-            <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
-            <HBox alignment="CENTER" prefHeight="70.0" prefWidth="253.0" spacing="10.0">
-               <children>
-                  <Circle fill="DODGERBLUE" radius="15.0" stroke="BLACK" strokeType="INSIDE" style="-fx-fill: #3498db;" />
-                  <Label fx:id="userNameLabel" alignment="TOP_RIGHT" style="-fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;" text="Guest" HBox.hgrow="ALWAYS">
-                     <HBox.margin>
-                        <Insets right="20.0" />
-                     </HBox.margin></Label>
-                  <Button mnemonicParsing="false" onAction="#handleSignOut" style="-fx-background-color: #FFFFFF;" text="Sign out">
-                     <font>
-                        <Font name="System Bold" size="12.0" />
-                     </font>
-                  </Button>
-               </children>
+<BorderPane fx:controller="com.foodbank.controllers.LandingController"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            styleClass="app-root">
+    <top>
+        <HBox alignment="CENTER_LEFT" prefHeight="56.0" spacing="12.0" styleClass="top-header">
+            <padding>
+                <Insets left="24.0" right="24.0"/>
+            </padding>
+            <Rectangle arcHeight="10.0" arcWidth="10.0" height="26.0" styleClass="brand-mark" width="26.0"/>
+            <Label styleClass="brand-title" text="Food Pantry Donation System"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <HBox alignment="CENTER" spacing="8.0" styleClass="header-user-pill">
+                <Circle radius="14.0" styleClass="avatar-circle"/>
+                <Label fx:id="userNameLabel" styleClass="header-user-label" text="Not Signed In"/>
             </HBox>
-         </children>
-         <padding>
-            <Insets left="20.0" right="20.0" />
-         </padding>
-      </HBox>
-   </top>
-   <left>
-      <VBox prefHeight="565.0" prefWidth="173.0" style="-fx-background-color: #f3f4f6;" BorderPane.alignment="CENTER">
-         <children>
-            <VBox prefHeight="600.0" prefWidth="200.0" spacing="4.0" style="-fx-background-color: #F4F6F9; -fx-padding: 16;">
-               <children>
-                  <Button mnemonicParsing="false" style="-fx-background-color: #EBF2FB; -fx-text-fill: #1A4A8A; -fx-font-size: 13px; -fx-font-weight: bold; -fx-alignment: CENTER-LEFT;" text="Donor Interface" />
-                  <Button mnemonicParsing="false" onAction="#handleViewDonated" prefHeight="41.0" prefWidth="153.0" style="-fx-background-color: transparent; -fx-text-fill: #555555; -fx-font-size: 13px; -fx-alignment: CENTER-LEFT;" text="Items Donated" />
-               </children>
-            </VBox>
-         </children></VBox>
-   </left>
-   <center>
-      <ScrollPane fitToHeight="true" fitToWidth="true" prefHeight="587.0" prefWidth="576.0" BorderPane.alignment="CENTER">
-         <content>
-            <VBox fillWidth="false" maxHeight="2500.0" maxWidth="1500.0" prefHeight="583.0" prefWidth="574.0" spacing="20.0" style="-fx-background-color: #0f172a;">
-               <padding>
-                  <Insets top="25.0" />
-               </padding>
-               <children>
-                  <Label style="-fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold;" text="Donor Interface">
-                     <VBox.margin>
-                        <Insets left="20.0" />
-                     </VBox.margin>
-                  </Label>
-                  <Label style="-fx-text-fill: #cbd5e1; -fx-font-size: 13px; -fx-font-weight: bold;" text="Submit Food Donations Below" translateY="-20.0">
-                     <VBox.margin>
-                        <Insets left="20.0" />
-                     </VBox.margin>
-                  </Label>
-                  <VBox maxHeight="408.0" maxWidth="10000.0" prefHeight="408.0" prefWidth="521.0" spacing="15.0" style="-fx-background-color: #30302E; -fx-background-radius: 10; -fx-padding: 20;" translateY="-20.0" VBox.vgrow="ALWAYS">
-                     <VBox.margin>
-                        <Insets bottom="20.0" left="20.0" right="20.0" />
-                     </VBox.margin>
-                     <children>
-                        <Label alignment="CENTER" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="What Do You Want to Donate?" textFill="WHITE" />
-                        <GridPane hgap="20.0" maxHeight="379.0" prefHeight="195.0" prefWidth="481.0" vgap="15.0" VBox.vgrow="ALWAYS">
-                          <columnConstraints>
-                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-                          </columnConstraints>
-                          <rowConstraints>
-                            <RowConstraints />
-                            <RowConstraints />
-                              <RowConstraints />
-                              <RowConstraints />
-                              <RowConstraints />
-                              <RowConstraints />
-                              <RowConstraints />
-                              <RowConstraints vgrow="ALWAYS" />
-                              <RowConstraints />
-                              <RowConstraints />
-                              <RowConstraints />
-                              <RowConstraints />
-                              <RowConstraints />
-                              <RowConstraints />
-                              <RowConstraints />
-                              <RowConstraints />
-                              <RowConstraints />
-                              <RowConstraints />
-                              <RowConstraints />
-                              <RowConstraints />
-                              <RowConstraints maxHeight="0.0" minHeight="0.0" prefHeight="0.0" />
-                              <RowConstraints maxHeight="0.0" minHeight="0.0" prefHeight="0.0" />
-                              <RowConstraints maxHeight="0.0" minHeight="0.0" prefHeight="0.0" />
-                              <RowConstraints maxHeight="0.0" minHeight="0.0" prefHeight="0.0" />
-                              <RowConstraints maxHeight="0.0" minHeight="0.0" prefHeight="0.0" />
-                              <RowConstraints maxHeight="0.0" minHeight="0.0" prefHeight="0.0" />
-                              <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-                          </rowConstraints>
-                           <children>
-                              <TextField fx:id="quantityField" prefHeight="36.0" prefWidth="231.0" promptText="1" translateY="-20.0" GridPane.rowIndex="9" />
-                              <Label text="Category" textFill="#cbd5e1" GridPane.columnIndex="1" GridPane.rowIndex="4" />
-                              <Label text="Item Name" textFill="#cbd5e1" GridPane.rowIndex="4" />
-                              <ComboBox fx:id="categoryComboBox" prefHeight="19.0" prefWidth="150.0" promptText="N/A" translateY="-5.0" GridPane.columnIndex="1" GridPane.rowIndex="5" />
-                              <Label text="Quantity" textFill="#cbd5e1" GridPane.rowIndex="7" />
-                              <Label text="Expiration Date" textFill="#cbd5e1" GridPane.columnIndex="1" GridPane.rowIndex="7" />
-                              <DatePicker fx:id="expirationDatePicker" translateY="-20.0" GridPane.columnIndex="1" GridPane.rowIndex="9" />
-                              <ComboBox fx:id="NameComboBox" onAction="#fillCategory" prefHeight="19.0" prefWidth="150.0" promptText="N/A" GridPane.rowIndex="5" />
-                           </children>
+            <Button mnemonicParsing="false" onAction="#handleSignOut" styleClass="secondary-button" text="Sign Out"/>
+        </HBox>
+    </top>
+    <left>
+        <VBox prefWidth="220.0" spacing="8.0" styleClass="sidebar">
+            <padding>
+                <Insets bottom="18.0" left="18.0" right="18.0" top="20.0"/>
+            </padding>
+            <Label styleClass="sidebar-label" text="NAVIGATION"/>
+            <Button mnemonicParsing="false" styleClass="sidebar-button sidebar-button-active" text="Donations"/>
+            <Button mnemonicParsing="false" onAction="#handleViewDonated" styleClass="sidebar-button" text="Items Donated"/>
+            <Button mnemonicParsing="false" onAction="#handleViewLunchMenu" styleClass="sidebar-button" text="Lunch Menu"/>
+            <Button mnemonicParsing="false" onAction="#handleViewDashboard" styleClass="sidebar-button" text="Dashboard"/>
+            <Button mnemonicParsing="false" onAction="#handleViewRecipients" styleClass="sidebar-button" text="Recipients"/>
+        </VBox>
+    </left>
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="content-scroll">
+            <content>
+                <VBox spacing="20.0" styleClass="content-pane">
+                    <padding>
+                        <Insets bottom="24.0" left="24.0" right="24.0" top="24.0"/>
+                    </padding>
+                    <Label styleClass="page-title" text="Donation Intake"/>
+                    <Label styleClass="muted-label" text="Submit food donations below"/>
+                    <Label fx:id="categorySummaryLabel" styleClass="muted-label" text="Category Summary" wrapText="true"/>
+                    <VBox spacing="18.0" styleClass="card">
+                        <Label styleClass="card-title" text="What Do You Want to Donate?"/>
+                        <GridPane hgap="16.0" vgap="16.0">
+                            <columnConstraints>
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0"/>
+                                <ColumnConstraints hgrow="ALWAYS" percentWidth="50.0"/>
+                            </columnConstraints>
+                            <VBox GridPane.columnIndex="0" GridPane.rowIndex="0" spacing="8.0">
+                                <Label styleClass="field-label" text="Item Name"/>
+                                <TextField fx:id="itemNameField" promptText="e.g. Canned Tomatoes" styleClass="text-input"/>
+                            </VBox>
+                            <VBox GridPane.columnIndex="1" GridPane.rowIndex="0" spacing="8.0">
+                                <Label styleClass="field-label" text="Category"/>
+                                <ComboBox fx:id="categoryComboBox" promptText="Select category" styleClass="text-input"/>
+                            </VBox>
+                            <VBox GridPane.columnIndex="0" GridPane.rowIndex="1" spacing="8.0">
+                                <Label styleClass="field-label" text="Quantity"/>
+                                <TextField fx:id="quantityField" promptText="1" styleClass="text-input"/>
+                            </VBox>
+                            <VBox GridPane.columnIndex="1" GridPane.rowIndex="1" spacing="8.0">
+                                <Label styleClass="field-label" text="Expiration Date"/>
+                                <DatePicker fx:id="expirationDatePicker" styleClass="text-input"/>
+                            </VBox>
                         </GridPane>
-                        <Button fx:id="addItemButton" mnemonicParsing="false" onAction="#handleAddItem" style="-fx-background-color: #3b82f6; -fx-text-fill: white; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 8 16 8 16; -fx-font-weight: bold;" text="Add Item" />
-                     </children>
-                  </VBox>
-               </children>
-            </VBox>
-         </content>
-      </ScrollPane>
-   </center>
+                        <HBox alignment="CENTER_RIGHT">
+                            <Button mnemonicParsing="false" onAction="#handleAddItem" styleClass="primary-button" text="Add Item"/>
+                        </HBox>
+                    </VBox>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
 </BorderPane>

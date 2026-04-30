@@ -1,82 +1,73 @@
 package com.foodbank.controllers;
 
-import com.foodbank.services.SessionManager;
-
+import com.foodbank.SessionManager;
+import com.foodbank.models.UserRole;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
+import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
+import java.io.IOException;
+
 public class SignInController {
+    private static final String ADMIN_PASSWORD = "admin123";
 
     @FXML
     private TextField nameField;
+
+    @FXML
+    private PasswordField passwordField;
 
     @FXML
     private Label userNameLabel;
 
     @FXML
     private void handleSignIn() {
-        String name = nameField.getText().trim();
+        String name = nameField.getText() == null ? "" : nameField.getText().trim();
+        String password = passwordField.getText() == null ? "" : passwordField.getText().trim();
 
         if (name.isEmpty()) {
-            nameField.setStyle(nameField.getStyle() +
-                    "; -fx-border-color: red;");
+            showError("Please enter your full name to continue.");
             return;
         }
 
-        if(!("admin".equals(name))){
-            try {
-                FXMLLoader loader = new FXMLLoader(
-                        getClass().getResource("/com/foodbank/views/Landing.fxml"));
-                Parent root = loader.load();
-
-                // Get the donor controller and pass the name
-                LandingController landingController = loader.getController();
-                SessionManager.getInstance().setCurrentUserName(name);
-                landingController.setUserName(name);
-
-                Stage stage = (Stage) nameField.getScene().getWindow();
-                double width = stage.getWidth();
-                double height = stage.getHeight();
-                stage.setScene(new Scene(root));
-                stage.setWidth(width);
-                stage.setHeight(height);
-                stage.show();
-
-            } catch (Exception e) {
-                e.printStackTrace();
+        SessionManager sessionManager = SessionManager.getInstance();
+        Stage stage = (Stage) nameField.getScene().getWindow();
+        try {
+            if (!password.isEmpty()) {
+                if (!ADMIN_PASSWORD.equals(password)) {
+                    showError("Admin password is incorrect.");
+                    return;
+                }
+                sessionManager.signIn(name, UserRole.ADMIN);
+                FXMLLoader loader = NavigationHelper.changeScene(stage, "/com/foodbank/views/AdminDashboard.fxml");
+                PageController controller = loader.getController();
+                controller.updateSessionDisplay();
+                controller.refreshView();
+            } else {
+                sessionManager.signIn(name, UserRole.STAFF);
+                FXMLLoader loader = NavigationHelper.changeScene(stage, "/com/foodbank/views/Landing.fxml");
+                PageController controller = loader.getController();
+                controller.updateSessionDisplay();
+                controller.refreshView();
             }
-            
-        }else{
-            try{
-                FXMLLoader adminloader = new FXMLLoader(
-                            getClass().getResource("/com/foodbank/views/Adminpg.fxml"));
-                Parent root = adminloader.load();
-                
-                AdminpgController AdminpgController = adminloader.getController();
-                SessionManager.getInstance().setCurrentUserName(name);
-                AdminpgController.setUserName(name);
-
-                Stage stage = (Stage) nameField.getScene().getWindow();
-                double width = stage.getWidth();
-                double height = stage.getHeight();
-                stage.setScene(new Scene(root));
-                stage.setWidth(width);
-                stage.setHeight(height);
-                stage.show();
-
-
-            } catch(Exception e){
-                e.printStackTrace();
-            }
+        } catch (IOException exception) {
+            showError("Unable to open the requested page.");
         }
-
     }
-    public void setUserName(String name) {
-        userNameLabel.setText(name);
+
+    @FXML
+    public void initialize() {
+        userNameLabel.setText(SessionManager.getInstance().getSessionDisplayText());
+    }
+
+    private void showError(String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setHeaderText("Sign-in error");
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 }

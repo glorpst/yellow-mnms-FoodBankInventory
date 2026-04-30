@@ -1,34 +1,29 @@
 package com.foodbank;
 
-import java.io.IOException;
-
-import com.foodbank.dao.DatabaseHandler;
-
+import com.foodbank.models.DatabaseHandler;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.Parent;
 import javafx.stage.Stage;
 
 public class App extends Application {
 
     @Override
-    public void start(Stage stage) throws IOException {
-		DatabaseHandler.initializeDatabase();
-        DatabaseHandler.initializeRequestList();
+    public void start(Stage stage) throws Exception {
+        DatabaseHandler.initializeDatabase();
+        Parent root = FXMLLoader.load(getClass().getResource("/com/foodbank/views/SignInScreen.fxml"));
+        Scene scene = new Scene(root, 1400, 900);
+        scene.getStylesheets().add(getClass().getResource("/styles/main.css").toExternalForm());
+        root.applyCss();
 
-		FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/foodbank/views/SignInScreen.fxml"));
-		Parent root = loader.load();
-
-		var scene = new Scene(root, 640, 480);
-		stage.setTitle("Food Bank Inventory System");
+        stage.setTitle("Food Bank Inventory System");
+        stage.setMaximized(true);
         stage.setScene(scene);
-		stage.setMaximized(true);
         stage.show();
     }
 
     public static void main(String[] args) {
-        launch();
+        launch(args);
     }
-
 }

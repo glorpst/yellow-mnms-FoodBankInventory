@@ -3,68 +3,51 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Rectangle?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="635.0" prefWidth="749.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.foodbank.controllers.SignInController">
+<BorderPane fx:controller="com.foodbank.controllers.SignInController"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            styleClass="app-root">
     <top>
-        <HBox prefHeight="70.0" prefWidth="846.0" style="-fx-background-color: #1f3a5f;" BorderPane.alignment="CENTER_LEFT">
-            <children>
-                <Label prefHeight="27.0" prefWidth="362.0" style="-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;" text="Food Pantry Donation System">
-                    <HBox.margin>
-                        <Insets top="20.0" />
-                    </HBox.margin>
-                </Label>
-                <Region prefHeight="200.0" prefWidth="200.0" HBox.hgrow="ALWAYS" />
-                <HBox alignment="CENTER" prefHeight="70.0" prefWidth="253.0" spacing="10.0">
-                    <children>
-                        <Circle fill="DODGERBLUE" radius="15.0" stroke="BLACK" strokeType="INSIDE" style="-fx-fill: #3498db;" />
-                        <Label fx:id="userNameLabel" alignment="TOP_RIGHT" style="-fx-text-fill: white; -fx-font-size: 14px; -fx-font-weight: bold;" text="Guest" HBox.hgrow="ALWAYS">
-                            <HBox.margin>
-                                <Insets right="20.0" />
-                            </HBox.margin></Label>
-                    </children>
-                </HBox>
-            </children>
+        <HBox alignment="CENTER_LEFT" prefHeight="56.0" spacing="12.0" styleClass="top-header">
             <padding>
-                <Insets left="20.0" right="20.0" />
+                <Insets left="24.0" right="24.0"/>
             </padding>
+            <Rectangle arcHeight="10.0" arcWidth="10.0" height="26.0" styleClass="brand-mark" width="26.0"/>
+            <Label styleClass="brand-title" text="Food Pantry Donation System"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <HBox alignment="CENTER" spacing="8.0" styleClass="header-user-pill">
+                <Circle radius="14.0" styleClass="avatar-circle"/>
+                <Label fx:id="userNameLabel" styleClass="header-user-label" text="Not Signed In"/>
+            </HBox>
         </HBox>
     </top>
-   <center>
-      <StackPane prefHeight="150.0" prefWidth="200.0" BorderPane.alignment="CENTER">
-         <children>
-            <VBox alignment="CENTER" prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: #F4F6F9;">
-               <children>
-                  <VBox alignment="TOP_CENTER" maxWidth="360.0" prefHeight="200.0" prefWidth="360.0" spacing="16.0" style="-fx-background-color: #30302E; -fx-padding: 32; -fx-border-radius: 12; -fx-background-radius: 12;">
-                     <children>
-                        <Label alignment="TOP_CENTER" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: white;" text="Welcome!" textFill="WHITE">
-                           <VBox.margin>
-                              <Insets top="-20.0" />
-                           </VBox.margin>
-                        </Label>
-                        <Label style="-fx-font-size: 13px; -fx-text-fill: #D4D1C8; -fx-font-weight: bold;" text="Sign in to access the Food Donation Portal">
-                           <VBox.margin>
-                              <Insets top="-10.0" />
-                           </VBox.margin>
-                        </Label>
-                        <Label style="-fx-text-fill: #D4D1C8; -fx-font-weight: bold;" text="Your name" translateY="10.0">
-                           <VBox.margin>
-                              <Insets right="230.0" />
-                           </VBox.margin>
-                        </Label>
-                        <TextField fx:id="nameField" promptText="Enter your full name" style="-fx-pref-height: 40px; -fx-font-size: 13px; -fx-background-radius: 8; -fx-padding: 10 24;" />
-                        <Button fx:id="signInButton" mnemonicParsing="false" onAction="#handleSignIn" style="-fx-background-color: #1C6DB1; -fx-font-weight: bold;" text="Sign in" textFill="WHITE" />
-                     </children>
-                  </VBox>
-               </children>
+    <center>
+        <StackPane styleClass="app-surface">
+            <VBox maxWidth="420.0" spacing="14.0" styleClass="card sign-in-card">
+                <Rectangle arcHeight="12.0" arcWidth="12.0" height="52.0" styleClass="brand-mark" width="52.0"/>
+                <Label styleClass="page-title" text="Welcome back"/>
+                <Label styleClass="muted-label" text="Sign in to access the donor or admin portal"/>
+                <VBox spacing="8.0">
+                    <Label styleClass="field-label" text="Your name"/>
+                    <TextField fx:id="nameField" promptText="Enter your full name" styleClass="text-input"/>
+                </VBox>
+                <VBox spacing="8.0">
+                    <Label styleClass="field-label" text="Admin password"/>
+                    <PasswordField fx:id="passwordField" promptText="Leave blank for donor access" styleClass="text-input"/>
+                </VBox>
+                <Button fx:id="signInButton" mnemonicParsing="false" onAction="#handleSignIn" styleClass="primary-button" text="Sign In"/>
             </VBox>
-         </children>
-      </StackPane>
-   </center>
+        </StackPane>
+    </center>
 </BorderPane>

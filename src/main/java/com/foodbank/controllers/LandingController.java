@@ -1,136 +1,117 @@
 package com.foodbank.controllers;
-import com.foodbank.dao.DatabaseHandler;
-import com.foodbank.models.FoodItem;
-import com.foodbank.services.SessionManager;
 
+import com.foodbank.models.DatabaseHandler;
+import com.foodbank.models.FoodItem;
+import com.foodbank.models.CategoryCatalog;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import javafx.stage.Stage;
 
+import java.time.LocalDate;
 
-public class LandingController {
-	@FXML private Label userNameLabel;
-	@FXML private ComboBox<String> NameComboBox;
-	@FXML private ComboBox<String> categoryComboBox;
-	@FXML private TextField quantityField;
-	@FXML private DatePicker expirationDatePicker;
+public class LandingController extends AbstractPageController {
+    private final ObservableList<String> categories = FXCollections.observableArrayList(CategoryCatalog.INVENTORY_CATEGORIES);
 
+    @FXML
+    private Label userNameLabel;
 
+    @FXML
+    private TextField itemNameField;
 
-	@FXML
-	public void initialize() {
-		categoryComboBox.getItems().addAll(
-				"Canned Goods",
-				"Produce",
-				"Dairy",
-				"Grains",
-				"Hygiene"
-		);
-		NameComboBox.getItems().addAll(DatabaseHandler.getItemNames("need"));
-		quantityField.setOnAction(null);
+    @FXML
+    private ComboBox<String> categoryComboBox;
 
-	}
+    @FXML
+    private TextField quantityField;
 
-	
+    @FXML
+    private DatePicker expirationDatePicker;
 
-	public void setUserName(String name) {
-		SessionManager.getInstance().setCurrentUserName(name);
-		userNameLabel.setText(name);
-	}
-	// matches the "On Action" value in Scene Builder
-	@FXML
-	private void handleAddItem() {
-		if (NameComboBox == null || quantityField == null) return;
-		String itemName = NameComboBox.getValue();
-		String category = categoryComboBox.getValue();
-		String quantityText = quantityField.getText().trim();
-		String expirationDate = expirationDatePicker.getValue() != null
-				? expirationDatePicker.getValue().toString()
-				: "";
+    @FXML
+    private Label categorySummaryLabel;
 
-		int quantity;
-		try {
-			quantity = Integer.parseInt(quantityText);
-		} catch (NumberFormatException e) {
-			System.out.println("Quantity must be a number.");
-			return;
-		}
+    @FXML
+    public void initialize() {
+        categoryComboBox.setItems(categories);
+        updateSessionDisplay();
+    }
 
-		FoodItem item = new FoodItem(itemName, category, quantity, expirationDate);
-		DatabaseHandler.insertFoodItem(item);
-		SessionManager.getInstance().addItem(item);
-		System.out.println("Item added: " + itemName);
+    @Override
+    public void refreshView() {
+        categorySummaryLabel.setText(buildCategorySummary());
+    }
 
-		// Clear fields after successful add
-		NameComboBox.setValue(null);
-		categoryComboBox.setValue(null);
-		quantityField.clear();
-		expirationDatePicker.setValue(null);
-	}
-	@FXML
-	private void handleViewDonated() {
-		try {
-			FXMLLoader loader = new FXMLLoader(
-					getClass().getResource("/com/foodbank/views/ItemsDonated.fxml"));
-			Parent root = loader.load();
+    @Override
+    public void updateSessionDisplay() {
+        updateSessionLabel(userNameLabel);
+    }
 
-			ItemsDonatedController controller = loader.getController();
-			controller.setUserName(SessionManager.getInstance().getCurrentUserName());
+    @FXML
+    private void handleAddItem() {
+        String itemName = safeTrim(itemNameField.getText());
+        String category = categoryComboBox.getValue();
+        String quantityText = safeTrim(quantityField.getText());
+        LocalDate expirationDate = expirationDatePicker.getValue();
 
-			Stage stage = (Stage) NameComboBox.getScene().getWindow();
-			double width = stage.getWidth();
-			double height = stage.getHeight();
-			stage.setScene(new Scene(root));
-			stage.setWidth(width);
-			stage.setHeight(height);
-			stage.show();
+        if (itemName.isEmpty() || category == null || quantityText.isEmpty() || expirationDate == null) {
+            showError("Donor form error", "Please complete all donation fields before adding an item.");
+            return;
+        }
 
-		} catch (Exception e) {
-			System.out.println("Error: " + e.getMessage());
-			e.printStackTrace();
-		}
-	}
+        int quantity;
+        try {
+            quantity = Integer.parseInt(quantityText);
+        } catch (NumberFormatException exception) {
+            showError("Donor form error", "Quantity must be a whole number.");
+            return;
+        }
 
-	@FXML
-	private void handleSignOut(){
-		try {
-			FXMLLoader loader = new FXMLLoader(
-					getClass().getResource("/com/foodbank/views/SignInScreen.fxml"));
-			Parent root = loader.load();
+        if (quantity <= 0) {
+            showError("Donor form error", "Quantity must be greater than zero.");
+            return;
+        }
 
-			SignInController controller = loader.getController();
-			controller.setUserName(SessionManager.getInstance().getCurrentUserName());
+        FoodItem item = new FoodItem(itemName, category, quantity, expirationDate.toString());
+        DatabaseHandler.insertFoodItem(item);
+        sessionManager.addItem(item);
 
-			Stage stage = (Stage) NameComboBox.getScene().getWindow();
-			double width = stage.getWidth();
-			double height = stage.getHeight();
-			stage.setScene(new Scene(root));
-			stage.setWidth(width);
-			stage.setHeight(height);
-			stage.show();
+        itemNameField.clear();
+        categoryComboBox.getSelectionModel().clearSelection();
+        quantityField.clear();
+        expirationDatePicker.setValue(null);
+        categorySummaryLabel.setText(buildCategorySummary());
+    }
 
-		} catch (Exception e) {
-			System.out.println("Error: " + e.getMessage());
-			e.printStackTrace();
-		}
-	}
+    @FXML
+    private void handleViewDonated() {
+        navigate(userNameLabel, "/com/foodbank/views/ItemsDonated.fxml");
+    }
 
+    @FXML
+    private void handleViewLunchMenu() {
+        navigate(userNameLabel, "/com/foodbank/views/LunchMenu.fxml");
+    }
 
-	@FXML
-	private void fillCategory(){
-		if (NameComboBox.getValue() == null) return;
+    @FXML
+    private void handleViewDashboard() {
+        navigate(userNameLabel, "/com/foodbank/views/AdminDashboard.fxml");
+    }
 
+    @FXML
+    private void handleViewRecipients() {
+        navigate(userNameLabel, "/com/foodbank/views/Recipients.fxml");
+    }
 
-		categoryComboBox.setValue(DatabaseHandler.findCategory(NameComboBox.getValue()));
+    @FXML
+    private void handleSignOut() {
+        signOut(userNameLabel);
+    }
 
-
-	}
-
-	
+    private String safeTrim(String value) {
+        return value == null ? "" : value.trim();
+    }
 }
