@@ -1,12 +1,16 @@
 package com.foodbank.services;
 
+import com.foodbank.models.DatabaseHandler;
+import com.foodbank.models.Ingredient;
 import com.foodbank.models.Recipe;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;
+import java.util.stream.Collectors;
 import java.io.FileInputStream;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -51,17 +55,24 @@ public class SpoonacularService implements RecipeService {
 		return mapper.readValue(response.body(), new TypeReference<List<Recipe>>(){});
 	}
 
-	public static void main(String[] args) {
-		SpoonacularService service = new SpoonacularService();
+	public List<Recipe> findRecipeIngredients() {
 		try {
-			List<Recipe> results = service.searchRecipeIngredients("chicken,rice");
-			for (Recipe r: results) {
-				System.out.println("Found Recipe: " + r.getTitle() + " (ID: " + r.getId());
-			}
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
+			List<Ingredient> availableIngredients = DatabaseHandler.getAvailableInventoryIngredients();
 
+			String ingredientNames = availableIngredients.stream()
+				.map(Ingredient::getName)
+				.collect(Collectors.joining(","));
+
+			return this.searchRecipeIngredients(ingredientNames);
+		} catch (Exception e) {
+			System.err.println("Failed to bridge DB and API: " + e.getMessage());
+			return new ArrayList<>();
+		}
 	}
+
+	// public Meal convertRecipeToMeal(Recipe recipe, List<Ingredient> allIngredients) {
+	// 	Ingredient main = findRecipe
+	// }
+
 }
 
