@@ -1,8 +1,6 @@
 package com.foodbank.services;
 
-import com.foodbank.models.DatabaseHandler;
-import com.foodbank.models.Ingredient;
-import com.foodbank.models.Recipe;
+import java.io.FileInputStream;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -11,9 +9,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;
 import java.util.stream.Collectors;
-import java.io.FileInputStream;
-import com.fasterxml.jackson.databind.ObjectMapper;
+
 import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.foodbank.models.DatabaseHandler;
+import com.foodbank.models.Ingredient;
+import com.foodbank.models.Meal;
+import com.foodbank.models.Recipe;
 
 public class SpoonacularService implements RecipeService {
 	private String apiKey;
@@ -36,8 +38,15 @@ public class SpoonacularService implements RecipeService {
 
 	@Override
 	public List<Recipe> searchRecipeIngredients(String ingredients) throws Exception {
-		String url = "https://api.spoonacular.com/recipes/findByIngredients?ingredients=" + ingredients
-				+ "&number=5&apiKey=" + apiKey;
+		String encodedIngredients = java.net.URLEncoder.encode(ingredients,
+				java.nio.charset.StandardCharsets.UTF_8.toString());
+
+		String url = "https://api.spoonacular.com/recipes/findByIngredients?ingredients=" + encodedIngredients
+				+ "&number=5&apiKey=61fd29c8a6bf48c08511cc34734a4d05";
+		// String url =
+		// "https://api.spoonacular.com/recipes/findByIngredients?ingredients=" +
+		// ingredients
+		// + "&number=5&apiKey=" + apiKey;
 
 		HttpRequest request = HttpRequest.newBuilder()
 				.uri(URI.create(url))
@@ -52,7 +61,8 @@ public class SpoonacularService implements RecipeService {
 
 		ObjectMapper mapper = new ObjectMapper();
 
-		return mapper.readValue(response.body(), new TypeReference<List<Recipe>>(){});
+		return mapper.readValue(response.body(), new TypeReference<List<Recipe>>() {
+		});
 	}
 
 	public List<Recipe> findRecipeIngredients() {
@@ -60,8 +70,8 @@ public class SpoonacularService implements RecipeService {
 			List<Ingredient> availableIngredients = DatabaseHandler.getAvailableInventoryIngredients();
 
 			String ingredientNames = availableIngredients.stream()
-				.map(Ingredient::getName)
-				.collect(Collectors.joining(","));
+					.map(Ingredient::getName)
+					.collect(Collectors.joining(","));
 
 			return this.searchRecipeIngredients(ingredientNames);
 		} catch (Exception e) {
@@ -70,9 +80,36 @@ public class SpoonacularService implements RecipeService {
 		}
 	}
 
-	// public Meal convertRecipeToMeal(Recipe recipe, List<Ingredient> allIngredients) {
-	// 	Ingredient main = findRecipe
-	// }
+	public Meal createMealRecipe(Recipe recipe, List<Ingredient> allIngredients) {
+        String mealName = recipe.getTitle();
+        String description = "Spoonacular Recipe ID: " + recipe.getId();
 
+        List<String> ingredientNames = recipe.getUsedIngredientNames(); 
+
+        Ingredient mainItem = null;
+        Ingredient sideItem = null;
+        Ingredient fruitItem = null;
+        Ingredient drinkItem = null;
+
+        for (String ingredientName : ingredientNames) {
+            for (Ingredient ingredient : allIngredients) {
+                if (ingredient.getName().toLowerCase().contains(ingredientName.toLowerCase())) {
+                    if (mainItem == null) {
+                        mainItem = ingredient;
+                    } else if (sideItem == null) {
+                        sideItem = ingredient;
+                    }
+                    break;
+                }
+            }
+        }
+
+        if (mainItem == null) mainItem = allIngredients.get(0); 
+        if (sideItem == null) sideItem = allIngredients.size() > 1 ? allIngredients.get(1) : mainItem;
+    
+        fruitItem = allIngredients.size() > 2 ? allIngredients.get(2) : sideItem;
+        drinkItem = allIngredients.size() > 3 ? allIngredients.get(3) : fruitItem;
+
+        return new Meal(mealName, description, mainItem, sideItem, fruitItem, drinkItem, 10);
+    }
 }
-

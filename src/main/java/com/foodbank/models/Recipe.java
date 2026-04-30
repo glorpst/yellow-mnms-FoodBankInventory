@@ -1,5 +1,7 @@
 package com.foodbank.models;
 
+import java.util.List;
+import java.util.ArrayList;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
@@ -20,6 +22,15 @@ public class Recipe {
 	// this empty constructor is required for Jackson (which parses JSON) to work
 	public Recipe() {}
 
+	private List<SpoonacularIngredient> usedIngredients;
+
+	@JsonIgnoreProperties(ignoreUnknown = true)
+    public static class SpoonacularIngredient {
+        private String name;
+        public String getName() { return name; }
+        public void setName(String name) { this.name = name; }
+    }
+
 	// getters and setters
 	public int getId() { return id; }
 	public void setId(int id) { this.id = id; }
@@ -29,4 +40,17 @@ public class Recipe {
 
 	public String getImage() { return image; }
 	public void setImage(String image) { this.image = image; }
+
+	public List<SpoonacularIngredient> getUsedIngredients() { return usedIngredients; }
+    public void setUsedIngredients(List<SpoonacularIngredient> usedIngredients) { this.usedIngredients = usedIngredients; }
+
+	public List<String> getUsedIngredientNames() {
+        List<String> names = new ArrayList<>();
+        if (usedIngredients != null) {
+            for (SpoonacularIngredient ing : usedIngredients) {
+                names.add(ing.getName());
+            }
+        }
+        return names;
+    }
 }
