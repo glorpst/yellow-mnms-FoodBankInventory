@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToWidth="true" hbarPolicy="NEVER" styleClass="content-scroll"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.foodbank.controllers.RecipientsController">
+    <content>
+        <VBox spacing="20.0" styleClass="content-pane">
+            <padding>
+                <Insets bottom="32.0" left="28.0" right="28.0" top="28.0"/>
+            </padding>
+
+            <Label styleClass="page-title" text="Recipients"/>
+            <Label styleClass="muted-label"
+                   text="Search distribution records by recipient name, item, or date"/>
+
+            <VBox spacing="14.0" styleClass="card">
+                <HBox alignment="CENTER_LEFT" spacing="12.0">
+                    <TextField fx:id="recipientSearchField" promptText="Search recipients by name…"
+                               styleClass="text-input" HBox.hgrow="ALWAYS"/>
+                    <DatePicker fx:id="searchDatePicker" prefWidth="170.0" styleClass="text-input"/>
+                    <Button mnemonicParsing="false" onAction="#handleSearch"
+                            styleClass="primary-button" text="Search"/>
+                </HBox>
+                <Label fx:id="recipientResultsLabel" styleClass="info-badge" text="0 recipient records"/>
+                <TableView fx:id="recipientsTable" prefHeight="560.0" styleClass="inventory-table">
+                    <columns>
+                        <TableColumn fx:id="recipientNameColumn" prefWidth="220.0" text="Recipient"/>
+                        <TableColumn fx:id="recipientDateColumn" prefWidth="150.0" text="Date"/>
+                        <TableColumn fx:id="recipientItemColumn" prefWidth="240.0" text="Item"/>
+                        <TableColumn fx:id="recipientQuantityColumn" prefWidth="100.0" text="Qty"/>
+                        <TableColumn fx:id="recipientCategoryColumn" prefWidth="180.0" text="Category"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </VBox>
+    </content>
+</ScrollPane>

@@ -1,8 +1,8 @@
 package com.foodbank.controllers;
 
+import com.foodbank.models.CategoryCatalog;
 import com.foodbank.models.DatabaseHandler;
 import com.foodbank.models.FoodItem;
-import com.foodbank.models.CategoryCatalog;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -14,40 +14,43 @@ import javafx.scene.control.TextField;
 import java.time.LocalDate;
 
 public class LandingController extends AbstractPageController {
-    private final ObservableList<String> categories = FXCollections.observableArrayList(CategoryCatalog.INVENTORY_CATEGORIES);
+    private final ObservableList<String> categories =
+            FXCollections.observableArrayList(CategoryCatalog.INVENTORY_CATEGORIES);
 
-    @FXML
-    private Label userNameLabel;
-
-    @FXML
-    private TextField itemNameField;
-
-    @FXML
-    private ComboBox<String> categoryComboBox;
-
-    @FXML
-    private TextField quantityField;
-
-    @FXML
-    private DatePicker expirationDatePicker;
-
-    @FXML
-    private Label categorySummaryLabel;
+    @FXML private TextField itemNameField;
+    @FXML private ComboBox<String> categoryComboBox;
+    @FXML private TextField quantityField;
+    @FXML private DatePicker expirationDatePicker;
+    @FXML private Label previewNameLabel;
+    @FXML private Label previewCategoryLabel;
+    @FXML private Label previewQuantityLabel;
+    @FXML private Label previewExpirationLabel;
 
     @FXML
     public void initialize() {
         categoryComboBox.setItems(categories);
-        updateSessionDisplay();
+        itemNameField.textProperty().addListener((obs, old, newVal) -> updatePreview());
+        categoryComboBox.valueProperty().addListener((obs, old, newVal) -> updatePreview());
+        quantityField.textProperty().addListener((obs, old, newVal) -> updatePreview());
+        expirationDatePicker.valueProperty().addListener((obs, old, newVal) -> updatePreview());
+        updatePreview();
     }
 
     @Override
     public void refreshView() {
-        categorySummaryLabel.setText(buildCategorySummary());
+        updatePreview();
     }
 
-    @Override
-    public void updateSessionDisplay() {
-        updateSessionLabel(userNameLabel);
+    private void updatePreview() {
+        String name = itemNameField.getText() == null ? "" : itemNameField.getText().trim();
+        String category = categoryComboBox.getValue();
+        String qty = quantityField.getText() == null ? "" : quantityField.getText().trim();
+        LocalDate expDate = expirationDatePicker.getValue();
+
+        previewNameLabel.setText(name.isEmpty() ? "Item Name" : name);
+        previewCategoryLabel.setText("Category: " + (category == null ? "—" : category));
+        previewQuantityLabel.setText("Quantity: " + (qty.isEmpty() ? "—" : qty));
+        previewExpirationLabel.setText("Expires: " + (expDate == null ? "—" : expDate.toString()));
     }
 
     @FXML
@@ -58,20 +61,20 @@ public class LandingController extends AbstractPageController {
         LocalDate expirationDate = expirationDatePicker.getValue();
 
         if (itemName.isEmpty() || category == null || quantityText.isEmpty() || expirationDate == null) {
-            showError("Donor form error", "Please complete all donation fields before adding an item.");
+            showError("Add Item error", "Please complete all fields before saving.");
             return;
         }
 
         int quantity;
         try {
             quantity = Integer.parseInt(quantityText);
-        } catch (NumberFormatException exception) {
-            showError("Donor form error", "Quantity must be a whole number.");
+        } catch (NumberFormatException e) {
+            showError("Add Item error", "Quantity must be a whole number.");
             return;
         }
 
         if (quantity <= 0) {
-            showError("Donor form error", "Quantity must be greater than zero.");
+            showError("Add Item error", "Quantity must be greater than zero.");
             return;
         }
 
@@ -83,32 +86,7 @@ public class LandingController extends AbstractPageController {
         categoryComboBox.getSelectionModel().clearSelection();
         quantityField.clear();
         expirationDatePicker.setValue(null);
-        categorySummaryLabel.setText(buildCategorySummary());
-    }
-
-    @FXML
-    private void handleViewDonated() {
-        navigate(userNameLabel, "/com/foodbank/views/ItemsDonated.fxml");
-    }
-
-    @FXML
-    private void handleViewLunchMenu() {
-        navigate(userNameLabel, "/com/foodbank/views/LunchMenu.fxml");
-    }
-
-    @FXML
-    private void handleViewDashboard() {
-        navigate(userNameLabel, "/com/foodbank/views/AdminDashboard.fxml");
-    }
-
-    @FXML
-    private void handleViewRecipients() {
-        navigate(userNameLabel, "/com/foodbank/views/Recipients.fxml");
-    }
-
-    @FXML
-    private void handleSignOut() {
-        signOut(userNameLabel);
+        updatePreview();
     }
 
     private String safeTrim(String value) {
