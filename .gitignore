@@ -18,6 +18,6 @@ target/
 
 .DS_Store
 
-*.properties
+config.properties
 .env
 *.log
