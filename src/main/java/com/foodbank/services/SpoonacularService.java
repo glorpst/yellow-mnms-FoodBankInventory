@@ -12,6 +12,7 @@ import java.util.stream.Collectors;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.foodbank.models.CategoryCatalog;
 import com.foodbank.models.DatabaseHandler;
 import com.foodbank.models.Ingredient;
 import com.foodbank.models.Meal;
@@ -42,7 +43,7 @@ public class SpoonacularService implements RecipeService {
 				java.nio.charset.StandardCharsets.UTF_8.toString());
 
 		String url = "https://api.spoonacular.com/recipes/findByIngredients?ingredients=" + encodedIngredients
-				+ "&number=5&apiKey=61fd29c8a6bf48c08511cc34734a4d05";
+				+ "&number=5&ranking=2&ignorePantry=true&apiKey=61fd29c8a6bf48c08511cc34734a4d05";
 		// String url =
 		// "https://api.spoonacular.com/recipes/findByIngredients?ingredients=" +
 		// ingredients
@@ -73,7 +74,15 @@ public class SpoonacularService implements RecipeService {
 					.map(Ingredient::getName)
 					.collect(Collectors.joining(","));
 
-			return this.searchRecipeIngredients(ingredientNames);
+			List<Recipe> rawRecipes = this.searchRecipeIngredients(ingredientNames);
+
+			// filters recipes out when the database is missing too many ingredients to reasonably create the recipe
+			return rawRecipes.stream()
+				.filter(recipe -> recipe.getMissedIngredients() <= 2)
+				.filter(recipe -> !recipe.getTitle().toLowerCase().contains("water")) // prevents abundance of "water smoothies"
+				.collect(Collectors.toList());
+
+			// return this.searchRecipeIngredients(ingredientNames);
 		} catch (Exception e) {
 			System.err.println("Failed to bridge DB and API: " + e.getMessage());
 			return new ArrayList<>();
@@ -81,35 +90,54 @@ public class SpoonacularService implements RecipeService {
 	}
 
 	public Meal createMealRecipe(Recipe recipe, List<Ingredient> allIngredients) {
-        String mealName = recipe.getTitle();
-        String description = "Spoonacular Recipe ID: " + recipe.getId();
+		String mealName = recipe.getTitle();
+		String description = "Spoonacular Recipe ID: " + recipe.getId();
+		String imageUrl = recipe.getImage();
 
-        List<String> ingredientNames = recipe.getUsedIngredientNames(); 
+		Ingredient keyIngredient = null;
+		List<Ingredient> matchedIngredients = new ArrayList<>();
+		Ingredient fruitItem = null;
+		Ingredient drinkItem = null;
 
-        Ingredient mainItem = null;
-        Ingredient sideItem = null;
-        Ingredient fruitItem = null;
-        Ingredient drinkItem = null;
+		// 1. Try to find the Entree ingredient in our DB based on the Recipe
+		for (String ingredientName : recipe.getUsedIngredientNames()) {
+			for (Ingredient ingredient : allIngredients) {
+				if (ingredient.getName().toLowerCase().contains(ingredientName.toLowerCase())) {
+					matchedIngredients.add(ingredient);
+				}
+			}
+		}
 
-        for (String ingredientName : ingredientNames) {
-            for (Ingredient ingredient : allIngredients) {
-                if (ingredient.getName().toLowerCase().contains(ingredientName.toLowerCase())) {
-                    if (mainItem == null) {
-                        mainItem = ingredient;
-                    } else if (sideItem == null) {
-                        sideItem = ingredient;
-                    }
-                    break;
-                }
-            }
-        }
+		// 2. Prioritize Protein or Prepared Food as the "Key" ingredient
+		keyIngredient = matchedIngredients.stream()
+				.filter(i -> i.getCategory().equalsIgnoreCase("Protein")
+						|| i.getCategory().equalsIgnoreCase("Prepared Food")
+						|| i.getCategory().equalsIgnoreCase("Vegetable"))
+				.findFirst()
+				.orElse(allIngredients.isEmpty() ? null : allIngredients.get(0));
 
-        if (mainItem == null) mainItem = allIngredients.get(0); 
-        if (sideItem == null) sideItem = allIngredients.size() > 1 ? allIngredients.get(1) : mainItem;
-    
-        fruitItem = allIngredients.size() > 2 ? allIngredients.get(2) : sideItem;
-        drinkItem = allIngredients.size() > 3 ? allIngredients.get(3) : fruitItem;
+		// Fallback: If no match, grab a Protein or Prepared Food, not just index 0
+		if (keyIngredient == null) {
+			keyIngredient = allIngredients.stream()
+					.filter(i -> i.getCategory().equalsIgnoreCase("Protein")
+							|| i.getCategory().equalsIgnoreCase("Prepared Food"))
+					.findFirst()
+					.orElse(allIngredients.isEmpty() ? null : allIngredients.get(0));
+		}
 
-        return new Meal(mealName, description, mainItem, sideItem, fruitItem, drinkItem, 10);
-    }
+		// 2. Find an actual Fruit (Filters your DB by the Fruit category)
+		fruitItem = allIngredients.stream()
+				.filter(i -> CategoryCatalog.isFruitCategory(i.getCategory()))
+				.findFirst()
+				.orElse(null);
+
+		// 3. Find an actual Drink (Filters your DB by Beverage/Dairy category)
+		drinkItem = allIngredients.stream()
+				.filter(i -> CategoryCatalog.isDrinkCategory(i.getCategory()))
+				.findFirst()
+				.orElse(null);
+
+		return new Meal(mealName, description, imageUrl, keyIngredient, fruitItem, drinkItem);
+	}
+
 }
