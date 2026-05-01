@@ -5,28 +5,21 @@ public class Meal {
 	private final String mealDescription;
 	private final String imageUrl;
 	private final Ingredient main;
-	// private final Ingredient side;
 	private final Ingredient fruit;
 	private final Ingredient drink;
-	// private final WaitlistManager waitlistManager;
 
 	public Meal(String mealName,
 			String mealDescription,
 			String imageUrl,
 			Ingredient main,
-			// Ingredient side,
 			Ingredient fruit,
-			Ingredient drink
-			// int capacity
-			) {
+			Ingredient drink) {
 		this.mealName = mealName;
 		this.mealDescription = mealDescription;
 		this.imageUrl = imageUrl;
 		this.main = main;
-		// this.side = side;
 		this.fruit = fruit;
 		this.drink = drink;
-		// this.waitlistManager = new WaitlistManager(capacity);
 	}
 
 	public String getMealName() {
@@ -41,16 +34,10 @@ public class Meal {
 	public Ingredient getMain() {
 		return main;
 	}
-	// public Ingredient getSide() {
-	// return side;
-	// }
 	public Ingredient getFruit() {
 		return fruit;
 	}
 	public Ingredient getDrink() {
 		return drink;
 	}
-	// public WaitlistManager getWaitlistManager() {
-	// 	return waitlistManager;
-	// }
 }

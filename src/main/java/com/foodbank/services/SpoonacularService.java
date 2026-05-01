@@ -43,11 +43,7 @@ public class SpoonacularService implements RecipeService {
 				java.nio.charset.StandardCharsets.UTF_8.toString());
 
 		String url = "https://api.spoonacular.com/recipes/findByIngredients?ingredients=" + encodedIngredients
-				+ "&number=5&ranking=2&ignorePantry=true&apiKey=61fd29c8a6bf48c08511cc34734a4d05";
-		// String url =
-		// "https://api.spoonacular.com/recipes/findByIngredients?ingredients=" +
-		// ingredients
-		// + "&number=5&apiKey=" + apiKey;
+				+ "&number=5&ranking=2&ignorePantry=true&apiKey=" + this.apiKey;
 
 		HttpRequest request = HttpRequest.newBuilder()
 				.uri(URI.create(url))
@@ -78,11 +74,10 @@ public class SpoonacularService implements RecipeService {
 
 			// filters recipes out when the database is missing too many ingredients to reasonably create the recipe
 			return rawRecipes.stream()
-				.filter(recipe -> recipe.getMissedIngredients() <= 2)
+				.filter(recipe -> recipe.getMissedIngredientCount() <= 2)
 				.filter(recipe -> !recipe.getTitle().toLowerCase().contains("water")) // prevents abundance of "water smoothies"
 				.collect(Collectors.toList());
 
-			// return this.searchRecipeIngredients(ingredientNames);
 		} catch (Exception e) {
 			System.err.println("Failed to bridge DB and API: " + e.getMessage());
 			return new ArrayList<>();
@@ -90,54 +85,65 @@ public class SpoonacularService implements RecipeService {
 	}
 
 	public Meal createMealRecipe(Recipe recipe, List<Ingredient> allIngredients) {
-		String mealName = recipe.getTitle();
-		String description = "Spoonacular Recipe ID: " + recipe.getId();
-		String imageUrl = recipe.getImage();
+        String mealName = recipe.getTitle();
+        String description = "Spoonacular Recipe ID: " + recipe.getId();
+        String imageUrl = recipe.getImage();
 
-		Ingredient keyIngredient = null;
-		List<Ingredient> matchedIngredients = new ArrayList<>();
-		Ingredient fruitItem = null;
-		Ingredient drinkItem = null;
+        Ingredient keyIngredient = null;
+        Ingredient fruitItem = null;
+        Ingredient drinkItem = null;
 
-		// 1. Try to find the Entree ingredient in our DB based on the Recipe
-		for (String ingredientName : recipe.getUsedIngredientNames()) {
-			for (Ingredient ingredient : allIngredients) {
-				if (ingredient.getName().toLowerCase().contains(ingredientName.toLowerCase())) {
-					matchedIngredients.add(ingredient);
-				}
-			}
-		}
+        for (Ingredient ingredient : allIngredients) {
+            if (ingredient.getCategory().equalsIgnoreCase("Protein") ||
+                ingredient.getCategory().equalsIgnoreCase("Vegetable") ||
+                ingredient.getCategory().equalsIgnoreCase("Prepared Food")) {
 
-		// 2. Prioritize Protein or Prepared Food as the "Key" ingredient
-		keyIngredient = matchedIngredients.stream()
-				.filter(i -> i.getCategory().equalsIgnoreCase("Protein")
-						|| i.getCategory().equalsIgnoreCase("Prepared Food")
-						|| i.getCategory().equalsIgnoreCase("Vegetable"))
-				.findFirst()
-				.orElse(allIngredients.isEmpty() ? null : allIngredients.get(0));
+                for (String word : ingredient.getName().toLowerCase().split(" ")) {
+                    if (word.length() > 3 && !word.equals("fresh") && !word.equals("frozen")
+                            && !word.equals("canned") && !word.equals("ground")) {
+                        if (mealName.toLowerCase().contains(word)) {
+                            keyIngredient = ingredient;
+                            break;
+                        }
+                    }
+                }
+            }
+            if (keyIngredient != null) break;
+        }
 
-		// Fallback: If no match, grab a Protein or Prepared Food, not just index 0
-		if (keyIngredient == null) {
-			keyIngredient = allIngredients.stream()
-					.filter(i -> i.getCategory().equalsIgnoreCase("Protein")
-							|| i.getCategory().equalsIgnoreCase("Prepared Food"))
-					.findFirst()
-					.orElse(allIngredients.isEmpty() ? null : allIngredients.get(0));
-		}
+        if (keyIngredient == null) {
+            for (String ingredientName : recipe.getUsedIngredientNames()) {
+                for (Ingredient ingredient : allIngredients) {
+                    if (ingredient.getName().toLowerCase().contains(ingredientName.toLowerCase()) &&
+                        !CategoryCatalog.isDrinkCategory(ingredient.getCategory()) &&
+                        !CategoryCatalog.isFruitCategory(ingredient.getCategory())) {
+                        keyIngredient = ingredient;
+                        break;
+                    }
+                }
+                if (keyIngredient != null) break;
+            }
+        }
 
-		// 2. Find an actual Fruit (Filters your DB by the Fruit category)
-		fruitItem = allIngredients.stream()
-				.filter(i -> CategoryCatalog.isFruitCategory(i.getCategory()))
-				.findFirst()
-				.orElse(null);
+        if (keyIngredient == null) {
+            keyIngredient = allIngredients.stream()
+                    .filter(i -> i.getCategory().equalsIgnoreCase("Protein")
+                            || i.getCategory().equalsIgnoreCase("Prepared Food")
+                            || i.getCategory().equalsIgnoreCase("Vegetable"))
+                    .findFirst()
+                    .orElse(allIngredients.isEmpty() ? null : allIngredients.get(0));
+        }
 
-		// 3. Find an actual Drink (Filters your DB by Beverage/Dairy category)
-		drinkItem = allIngredients.stream()
-				.filter(i -> CategoryCatalog.isDrinkCategory(i.getCategory()))
-				.findFirst()
-				.orElse(null);
+        fruitItem = allIngredients.stream()
+                .filter(i -> CategoryCatalog.isFruitCategory(i.getCategory()))
+                .findFirst()
+                .orElse(null);
 
-		return new Meal(mealName, description, imageUrl, keyIngredient, fruitItem, drinkItem);
-	}
+        drinkItem = allIngredients.stream()
+                .filter(i -> CategoryCatalog.isDrinkCategory(i.getCategory()))
+                .findFirst()
+                .orElse(null);
 
+        return new Meal(mealName, description, imageUrl, keyIngredient, fruitItem, drinkItem);
+    }
 }

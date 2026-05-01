@@ -9,7 +9,8 @@ public class Recipe {
 	private String title;
 	private String image;
 	private int id;
-	private int missedIngredients;
+	@com.fasterxml.jackson.annotation.JsonProperty("missedIngredientCount")
+	private int missedIngredientCount;
 
 
 	// you can use this constructor if you manually want to create an object
@@ -55,6 +56,6 @@ public class Recipe {
         return names;
     }
 
-	public int getMissedIngredients() { return missedIngredients; }
-	public void setMissedIngredients(int missedIngredients) { this.missedIngredients = missedIngredients; }
+	public int getMissedIngredientCount() { return missedIngredientCount; }
+	public void setMissedIngredientCount(int missedIngredientCount) { this.missedIngredientCount = missedIngredientCount; }
 }

@@ -82,10 +82,8 @@ public class LunchMenuController extends AbstractPageController {
 			description.getStyleClass().add("muted-label");
 			description.setWrapText(true);
 
-			// 1. Declare the ImageView OUTSIDE the 'if' block so it stays in scope
 			ImageView imageView = new ImageView();
 
-			// 2. Try to load the image if a URL exists
 			if (meal.getImageUrl() != null && !meal.getImageUrl().isEmpty()) {
 				try {
 					Image img = new Image(meal.getImageUrl(), 250, 150, true, true);
@@ -96,7 +94,6 @@ public class LunchMenuController extends AbstractPageController {
 			}
 
 			VBox ingredientsBox = new VBox(5);
-			// Updated to reflect "Key Ingredient" instead of Entree
 			if (meal.getMain() != null)
 				ingredientsBox.getChildren().add(new Label("Key Ingredient: " + meal.getMain().getName()));
 			if (meal.getFruit() != null)
@@ -112,15 +109,13 @@ public class LunchMenuController extends AbstractPageController {
 			HBox.setHgrow(acceptButton, Priority.NEVER);
 			footer.getChildren().add(acceptButton);
 
-			// 3. Add the imageView to the card!
 			card.getChildren().addAll(mealName, description, imageView, ingredientsBox, footer);
 			mealsContainer.getChildren().add(card);
 		}
 	}
 
 	private void handleAcceptRecipe(Meal meal) {
-		// Implementing your bulk creation idea!
-		TextInputDialog dialog = new TextInputDialog("50"); // Defaulting to 50 servings
+		TextInputDialog dialog = new TextInputDialog("50");
 		dialog.setTitle("Process Recipe");
 		dialog.setHeaderText("Accepting: " + meal.getMealName());
 		dialog.setContentText("How many servings will the kitchen prepare?");
@@ -134,11 +129,8 @@ public class LunchMenuController extends AbstractPageController {
 			if (servings <= 0)
 				throw new NumberFormatException();
 
-			// Deduct the ingredients from the database based on servings
 			if (meal.getMain() != null)
 				DatabaseHandler.decreaseInventoryQuantity(meal.getMain().getId(), servings);
-			// if (meal.getSide() != null)
-			// DatabaseHandler.decreaseInventoryQuantity(meal.getSide().getId(), servings);
 			if (meal.getFruit() != null)
 				DatabaseHandler.decreaseInventoryQuantity(meal.getFruit().getId(), servings);
 			if (meal.getDrink() != null)
@@ -147,7 +139,6 @@ public class LunchMenuController extends AbstractPageController {
 			menuStatusLabel
 					.setText("Success: Deducted ingredients for " + servings + " servings of " + meal.getMealName());
 
-			// Remove from the available generation list
 			sessionManager.getLunchMeals().remove(meal);
 			renderMeals();
 
